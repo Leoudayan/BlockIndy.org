@@ -1,281 +1,317 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<!--
+	App by CryptoTamil
+	Twitter: https://www.twitter.com/Block_Indy
+	Youtube: http://www.youtube.com/CryptoTamil
+    Facebook: https://www.facebook.com/BlockIndy
+    Instagram: https://www.instagram.com/BlockIndy
+    Telegram: https://t.me/CryptoTamil
+    Email: blockindy@gmail.com
+-->
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlockIndy: crypto prices in rupees, explained in Tamil and English</title>
-<meta name="description" content="Compare crypto prices across Indian exchanges in rupees, learn crypto in Tamil or English, and see the Indian tax before you sell. Made with CryptoTamil.">
-<meta property="og:title" content="BlockIndy">
-<meta property="og:description" content="Crypto prices in rupees, lessons in Tamil and English, and the Indian crypto tax worked out for you.">
-<meta property="og:image" content="https://blockindy.org/img/app/home_en.jpg">
-<meta property="og:url" content="https://blockindy.org/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/app/icon-64.png">
-<link rel="apple-touch-icon" href="/img/app/icon-180.png">
-<script>
-  // Tamil for Tamil phones or a saved choice; English otherwise.
-  (function () {
-    var saved = null;
-    try { saved = localStorage.getItem('lang'); } catch (e) {}
-    var lang = saved || ((navigator.language || '').toLowerCase().indexOf('ta') === 0 ? 'ta' : 'en');
-    document.documentElement.setAttribute('data-lang', lang);
-    document.documentElement.lang = lang;
-  })();
-</script>
-<style>
-  :root {
-    --ink: #16241f; --muted: #5b6b65; --line: #e2e9e6; --bg: #ffffff; --soft: #f3f8f6;
-    --green: #0f8f6a; --green-2: #22b573; --deep: #0b7a5e; --on: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink: #e8efec; --muted: #a1b1ab; --line: #24312c; --bg: #0f1513; --soft: #151d1a; --green: #35d39a; }
-  }
-  * { box-sizing: border-box; }
-  html[data-lang="en"] [lang="ta"], html[data-lang="ta"] [lang="en"] { display: none !important; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Tamil Sangam MN", sans-serif; }
-  a { color: var(--green); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+	<meta charset="UTF-8">
+	<title>BlockIndy &mdash; One Block Solution for All Your Crypto Needs</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="BlockIndy compares crypto prices across Indian exchanges in rupees, teaches crypto in Tamil and English, and works out the Indian crypto tax." />
+	<meta name="keywords" content="BlockIndy, Block Indy, CryptoTamil, Crypto Tamil, Bitcoin India, Bitcoin Price India, Bitcoin Exchanges India, India crypto exchanges, crypto news india, news crypto india, buy bitcoin india, how to buy bitcoin, best wallets, best crypto exchanges, top 5 crypto exchanges, top 5 crypto exchanges in india, India top crypto exchanges, cryptocurrency, cryptocurrency prices, tron india, xrp india, bitcoin news today, bitcoin live news, Bitcoin trading, Bitcoin trading India." />
+	<meta name="author" content="CryptoTamil" />
 
-  header { position: absolute; inset: 0 0 auto 0; z-index: 2; }
-  header .wrap { display: flex; align-items: center; gap: 16px; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
-  .brand img { width: 34px; height: 34px; border-radius: 9px; background: #fff; }
-  nav { margin-left: auto; display: flex; gap: 18px; align-items: center; }
-  nav a.link { color: #e3f7ee; text-decoration: none; font-size: 15px; }
-  .toggle { display: inline-flex; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 2px; }
-  .toggle button { border: 0; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600;
-                   padding: 4px 12px; border-radius: 999px; cursor: pointer; }
-  html[data-lang="en"] .toggle [data-set="en"], html[data-lang="ta"] .toggle [data-set="ta"] { background: #fff; color: var(--deep); }
-  @media (max-width: 640px) { nav a.link { display: none; } }
+	<!-- Facebook and Twitter integration
+	<meta property="og:title" content="BlockIndy"/>
+	<meta property="og:image" content=""/>
+	<meta property="og:url" content=""/>
+	<meta property="og:site_name" content=""/>
+	<meta property="og:description" content=""/>
+	<meta name="twitter:title" content="" />
+	<meta name="twitter:image" content="" />
+	<meta name="twitter:url" content="" />
+	<meta name="twitter:card" content="" />-->
 
-  .hero { background: linear-gradient(135deg, #0b7a5e, #22b573); color: #fff; overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: end; padding-top: 110px; }
-  .hero h1 { font-size: 46px; line-height: 1.12; margin: 0 0 16px; letter-spacing: -.5px; }
-  html[data-lang="ta"] .hero h1 { font-size: 36px; letter-spacing: 0; line-height: 1.3; }
-  .hero p.lead { font-size: 19px; color: #e3f7ee; margin: 0 0 26px; max-width: 520px; }
-  .hero .copy { align-self: center; padding-bottom: 48px; }
-  .stores { display: flex; flex-wrap: wrap; gap: 12px; }
-  .store { display: inline-flex; flex-direction: column; justify-content: center; min-width: 168px; padding: 9px 20px;
-           background: #0d1512; color: #fff; text-decoration: none; border-radius: 12px; line-height: 1.2; }
-  .store small { font-size: 12px; opacity: .8; }
-  .store b { font-size: 19px; }
-  .note { font-size: 14px; color: #d3f1e3; margin-top: 14px; }
-  .hero .phone { justify-self: center; width: 100%; max-width: 340px; display: block; }
-  /* The phone frame's rounded top corners (radius 13.3% of its width). */
-  .hero .phone img { width: 100%; display: block; border-radius: 13.3% 13.3% 0 0 / 6.65% 6.65% 0 0; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
-  @media (max-width: 820px) {
-    .hero .wrap { grid-template-columns: 1fr; padding-top: 96px; }
-    .hero h1 { font-size: 36px; }
-    html[data-lang="ta"] .hero h1 { font-size: 29px; }
-    .hero .copy { padding-bottom: 8px; }
-    .hero .phone { max-width: 300px; }
-  }
+	<!-- Bootstrap  -->
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<!-- Owl Carousel  -->
+	<link rel="stylesheet" href="css/owl.carousel.css">
+	<link rel="stylesheet" href="css/owl.theme.default.min.css">
+	<!-- Animate.css -->
+	<link rel="stylesheet" href="css/animate.css">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
 
-  section { padding: 72px 0; }
-  section.soft { background: var(--soft); }
-  h2 { font-size: 32px; line-height: 1.2; margin: 0 0 10px; }
-  html[data-lang="ta"] h2 { font-size: 27px; line-height: 1.35; }
-  .sub { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-  section.soft .card { background: var(--bg); }
-  .card .icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(34,181,115,.14); color: var(--green);
-                display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
-  .card h3 { margin: 0 0 6px; font-size: 18px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
-  .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 16px;
-           max-width: 1080px; margin: 0 auto; }
-  .shots img { width: 232px; height: auto; border-radius: 18px; scroll-snap-align: start; flex: none;
-               box-shadow: 0 6px 24px rgba(0,0,0,.12); }
-
-  .pro { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-  .pro ul { margin: 0; padding: 0; list-style: none; }
-  .pro li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .pro li b { display: block; }
-  .pro li span.d { color: var(--muted); font-size: 15.5px; }
-  .price { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-  @media (max-width: 820px) { .pro { grid-template-columns: 1fr; } }
-
-  .ct { display: flex; gap: 18px; align-items: center; }
-  .ct img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
-
-  .fine { font-size: 14px; color: var(--muted); }
-  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 15px; color: var(--muted); }
-  footer .row { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  footer a { color: var(--muted); }
-</style>
+	<!-- Theme style  -->
+	<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/img/app/icon-64.png" alt="">BlockIndy</a>
-    <nav>
-      <a class="link" href="#features"><span lang="en">Features</span><span lang="ta">வசதிகள்</span></a>
-      <a class="link" href="#pro">Pro</a>
-      <a class="link" href="/support.html"><span lang="en">Support</span><span lang="ta">உதவி</span></a>
-      <span class="toggle" role="group" aria-label="Language">
-        <button type="button" data-set="en">EN</button>
-        <button type="button" data-set="ta">தமிழ்</button>
-      </span>
-    </nav>
-  </div>
-</header>
 
-<div class="hero">
-  <div class="wrap">
-    <div class="copy">
-      <h1>
-        <span lang="en">Crypto prices in rupees, explained in Tamil</span>
-        <span lang="ta">ரூபாயில் கிரிப்டோ விலைகள், தமிழில் விளக்கம்</span>
-      </h1>
-      <p class="lead">
-        <span lang="en">Compare prices across Indian exchanges, learn crypto in Tamil or English, and see the tax before you sell. Made with the CryptoTamil YouTube channel.</span>
-        <span lang="ta">இந்திய எக்சேஞ்ச்களில் விலைகளை ஒப்பிடுங்கள், கிரிப்டோவைத் தமிழிலோ ஆங்கிலத்திலோ கற்றுக்கொள்ளுங்கள், விற்கும் முன் வரியைப் பாருங்கள். கிரிப்டோ தமிழ் YouTube சேனலுடன் உருவாக்கப்பட்டது.</span>
-      </p>
-      <div class="stores">
-        <!-- OWNER: check both links once the 2.0 version is live in each store. -->
-        <a class="store" href="https://apps.apple.com/app/id1551310422">
-          <small><span lang="en">Download on the</span><span lang="ta">பதிவிறக்க</span></small><b>App Store</b>
-        </a>
-        <a class="store" href="https://play.google.com/store/apps/details?id=cryptotamil.blockindy">
-          <small><span lang="en">Get it on</span><span lang="ta">பெற</span></small><b>Google Play</b>
-        </a>
-      </div>
-      <p class="note">
-        <span lang="en">Free, with ads. No sign-up: your watchlist and portfolio stay on your phone.</span>
-        <span lang="ta">இலவசம், விளம்பரங்களுடன். பதிவு தேவையில்லை: உங்கள் பட்டியலும் போர்ட்ஃபோலியோவும் உங்கள் போனிலேயே.</span>
-      </p>
-    </div>
-    <div class="phone">
-      <img lang="en" src="/img/app/hero_en.jpg" width="560" height="1119" alt="BlockIndy Home screen: the best price to buy Bitcoin in rupees, and a watchlist">
-      <img lang="ta" src="/img/app/hero_ta.jpg" width="560" height="1119" alt="BlockIndy முகப்புத் திரை: பிட்காயின் வாங்க சிறந்த விலை, கண்காணிப்புப் பட்டியல்" loading="lazy">
-    </div>
-  </div>
-</div>
+<div id="page-wrap">
 
-<section id="features">
-  <div class="wrap">
-    <h2><span lang="en">Everything in rupees, nothing to sign up for</span><span lang="ta">எல்லாம் ரூபாயில், பதிவு எதுவும் இல்லை</span></h2>
-    <p class="sub">
-      <span lang="en">BlockIndy reads prices straight from the exchanges and explains what they mean. It never trades or holds your crypto.</span>
-      <span lang="ta">BlockIndy எக்சேஞ்ச்களிலிருந்து நேரடியாக விலைகளைப் பெற்று, அவற்றின் பொருளை விளக்குகிறது. இது உங்கள் கிரிப்டோவை வர்த்தகம் செய்யாது, வைத்திருக்காது.</span>
-    </p>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">₹</div>
-        <h3><span lang="en">Compare prices</span><span lang="ta">விலை ஒப்பீடு</span></h3>
-        <p><span lang="en">Live INR prices for 24 coins from WazirX, CoinDCX and ZebPay: the lowest to buy, the highest to sell, and the gap between them.</span>
-           <span lang="ta">WazirX, CoinDCX, ZebPay-இலிருந்து 24 காயின்களின் நேரடி INR விலைகள்: வாங்க மிகக் குறைந்தது, விற்க மிக அதிகம், இடையிலான வித்தியாசம்.</span></p>
-      </div>
-      <div class="card">
-        <div class="icon">அ</div>
-        <h3><span lang="en">Learn in Tamil or English</span><span lang="ta">தமிழிலோ ஆங்கிலத்திலோ கற்க</span></h3>
-        <p><span lang="en">Six short lessons, from Bitcoin to spotting scams, plus the latest CryptoTamil videos. Switch language with one tap.</span>
-           <span lang="ta">பிட்காயின் முதல் மோசடிகளைக் கண்டறிவது வரை ஆறு சிறு பாடங்கள், கிரிப்டோ தமிழின் புதிய வீடியோக்களுடன். ஒரே தட்டலில் மொழி மாற்றம்.</span></p>
-      </div>
-      <div class="card">
-        <div class="icon">%</div>
-        <h3><span lang="en">Crypto tax calculator</span><span lang="ta">கிரிப்டோ வரி கால்குலேட்டர்</span></h3>
-        <p><span lang="en">30% tax plus 4% cess on each sale, losses not set off, and the 1% TDS shown separately. Guidance, not tax advice.</span>
-           <span lang="ta">ஒவ்வொரு விற்பனைக்கும் 30% வரி + 4% செஸ், நஷ்டம் ஈடுசெய்யப்படாது, 1% TDS தனியாக. வழிகாட்டல் மட்டுமே.</span></p>
-      </div>
-      <div class="card">
-        <div class="icon">✓</div>
-        <h3><span lang="en">Exchange profiles</span><span lang="ta">எக்சேஞ்ச் விவரங்கள்</span></h3>
-        <p><span lang="en">Each exchange's FIU-IND registration status and notable events such as hacks, with the date we last checked.</span>
-           <span lang="ta">ஒவ்வொரு எக்சேஞ்சின் FIU-IND பதிவு நிலையும் ஹேக் போன்ற முக்கிய நிகழ்வுகளும், கடைசியாகச் சரிபார்த்த தேதியுடன்.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
+	<div id="blockindy-hero-wrapper">
+		<nav class="container navbar navbar-expand-lg main-navbar-nav navbar-light">
+			<a class="navbar-brand" href="">BlockIndy</a>
+			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
 
-<section class="soft" aria-label="Screenshots">
-  <div class="shots">
-    <img lang="en" src="/img/app/home_en.jpg" width="540" height="1173" loading="lazy" alt="Crypto prices in rupees">
-    <img lang="en" src="/img/app/compare_en.jpg" width="540" height="1173" loading="lazy" alt="Compare before you buy">
-    <img lang="en" src="/img/app/prices_en.jpg" width="540" height="1173" loading="lazy" alt="24 coins, one list">
-    <img lang="en" src="/img/app/learn_en.jpg" width="540" height="1173" loading="lazy" alt="Learn in Tamil or English">
-    <img lang="en" src="/img/app/tax_en.jpg" width="540" height="1173" loading="lazy" alt="See the tax before you sell">
-    <img lang="en" src="/img/app/portfolio_en.jpg" width="540" height="1173" loading="lazy" alt="Your portfolio, with India tax">
-    <img lang="ta" src="/img/app/home_ta.jpg" width="540" height="1173" loading="lazy" alt="ரூபாயில் கிரிப்டோ விலைகள்">
-    <img lang="ta" src="/img/app/compare_ta.jpg" width="540" height="1173" loading="lazy" alt="வாங்கும் முன் ஒப்பிடுங்கள்">
-    <img lang="ta" src="/img/app/prices_ta.jpg" width="540" height="1173" loading="lazy" alt="24 காயின்கள், ஒரே பட்டியல்">
-    <img lang="ta" src="/img/app/learn_ta.jpg" width="540" height="1173" loading="lazy" alt="தமிழில் கற்றுக்கொள்ளுங்கள்">
-    <img lang="ta" src="/img/app/tax_ta.jpg" width="540" height="1173" loading="lazy" alt="விற்கும் முன் வரியைப் பாருங்கள்">
-    <img lang="ta" src="/img/app/portfolio_ta.jpg" width="540" height="1173" loading="lazy" alt="இந்திய வரியுடன் உங்கள் போர்ட்ஃபோலியோ">
-  </div>
-</section>
+			<div class="collapse navbar-collapse" id="navbarSupportedContent">
+				<ul class="navbar-nav nav-items-center ml-auto mr-auto">
+					<li class="nav-item active">
+						<a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#" onclick="$('#blockindy-features').goTo();return false;">Features</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#" onclick="$('#blockindy-reviews').goTo();return false;">Reviews</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#"  onclick="$('#blockindy-download').goTo();return false;">Downloads</a>
+					</li>
+				</ul>
+				<div class="social-icons-header">
+					<a href="https://www.facebook.com/BlockIndy"><i class="fab fa-facebook-f"></i></a>
+					<a href="https://www.instagram.com/BlockIndy"><i class="fab fa-instagram"></i></a>
+					<a href="https://www.twitter.com/Block_Indy"><i class="fab fa-twitter"></i></a>
+                    <a href="https://t.me/CryptoTamil"><i class="fab fa-telegram"></i></a>
+                    <a href="https://www.youtube.com/channel/UCxiL2h-npLH8McaG3FheTUg"><i class="fab fa-youtube"></i></a>
+				</div>
+			</div>
+		</nav>
 
-<section id="pro">
-  <div class="wrap pro">
-    <div>
-      <h2>BlockIndy Pro</h2>
-      <p class="sub">
-        <span lang="en">For people who hold crypto and file taxes in India.</span>
-        <span lang="ta">இந்தியாவில் கிரிப்டோ வைத்திருந்து வரி தாக்கல் செய்பவர்களுக்கு.</span>
-      </p>
-      <ul>
-        <li><b><span lang="en">No ads</span><span lang="ta">விளம்பரங்கள் இல்லை</span></b></li>
-        <li><b><span lang="en">Yearly tax report</span><span lang="ta">ஆண்டு வரி அறிக்கை</span></b>
-          <span class="d"><span lang="en">Record your sales; share each financial year's totals as a spreadsheet laid out like the crypto (VDA) schedule of the return.</span><span lang="ta">உங்கள் விற்பனைகளைப் பதிவுசெய்து, ஒவ்வொரு நிதியாண்டின் மொத்தத்தையும் வரிக் கணக்கின் கிரிப்டோ (VDA) அட்டவணை வடிவில் ஸ்ப்ரெட்ஷீட்டாகப் பகிருங்கள்.</span></span></li>
-        <li><b><span lang="en">Portfolio with India tax</span><span lang="ta">இந்திய வரியுடன் போர்ட்ஃபோலியோ</span></b>
-          <span class="d"><span lang="en">What your coins are worth at today's best Indian price, your gain, and the tax if you sold today.</span><span lang="ta">இன்றைய சிறந்த இந்திய விலையில் உங்கள் காயின்களின் மதிப்பு, லாபம், இன்று விற்றால் வரி.</span></span></li>
-        <li><b><span lang="en">Unlimited watchlist</span><span lang="ta">வரம்பற்ற கண்காணிப்புப் பட்டியல்</span></b>
-          <span class="d"><span lang="en">The free version holds 5 coins.</span><span lang="ta">இலவசத்தில் 5 காயின்கள்.</span></span></li>
-      </ul>
-    </div>
-    <div class="price">
-      <h3 style="margin-top:0"><span lang="en">Monthly or yearly</span><span lang="ta">மாதம் அல்லது வருடம்</span></h3>
-      <p><span lang="en">The price is shown in the app in your own currency before you buy. New subscribers to the yearly plan start with a free week.</span>
-         <span lang="ta">வாங்கும் முன் உங்கள் நாணயத்தில் விலை ஆப்பில் காட்டப்படும். ஆண்டுத் திட்டத்தின் புதிய சந்தாதாரர்களுக்கு முதல் வாரம் இலவசம்.</span></p>
-      <p class="fine"><span lang="en">Plans renew automatically until you cancel in your App Store or Google Play settings. See the <a href="/terms.html">Terms of Use</a>.</span>
-         <span lang="ta">App Store அல்லது Google Play அமைப்புகளில் ரத்து செய்யும் வரை திட்டம் தானாகப் புதுப்பிக்கப்படும். <a href="/terms.html">பயன்பாட்டு விதிமுறைகள்</a>.</span></p>
-    </div>
-  </div>
-</section>
+		<div class="container blockindy-hero-inner">
+			<h1 class="animated fadeIn wow" data-wow-delay="0.4s">One Block Solution For All Your Crypto Needs</h1>
+			<p class="animated fadeIn wow" data-wow-delay="0.67s">BlockIndy compares crypto prices across Indian exchanges in rupees, explains crypto in Tamil and English, and works out the Indian crypto tax before you sell. Made with the CryptoTamil YouTube channel. Free to use, with BlockIndy Pro for no ads, a portfolio and a yearly tax report.</p>
+			<button class="btn btn-md download-btn-first wow fadeInLeft animated" data-wow-delay="0.85s" onclick="$('#blockindy-download').goTo();return false;">Download</button>
+			<button class="btn btn-md features-btn-first animated fadeInLeft wow" data-wow-delay="0.95s" onclick="$('#blockindy-features').goTo();return false;">Features</button>
+			<img class="blockindy-hero-smartphone animated fadeInRight wow" data-wow-delay="1s" src="img/homepage.png" alt="Smartphone">
+		</div>
 
-<section class="soft">
-  <div class="wrap ct">
-    <img src="/img/app/icon-180.png" alt="">
-    <div>
-      <h3 style="margin:0 0 4px"><span lang="en">Made with CryptoTamil</span><span lang="ta">கிரிப்டோ தமிழுடன் உருவாக்கப்பட்டது</span></h3>
-      <p style="margin:0" class="fine"><span lang="en">The lessons and videos come from the CryptoTamil YouTube channel.</span><span lang="ta">பாடங்களும் வீடியோக்களும் கிரிப்டோ தமிழ் YouTube சேனலிலிருந்து.</span>
-        <a href="https://www.youtube.com/cryptotamil">YouTube</a> · <a href="https://t.me/blockindy">Telegram</a></p>
-    </div>
-  </div>
-</section>
 
-<footer>
-  <div class="wrap">
-    <p class="fine" style="margin-top:0">
-      <span lang="en">BlockIndy is information and education, not financial or tax advice. Crypto prices move fast and you can lose money. Some exchange links in the app are referral links.</span>
-      <span lang="ta">BlockIndy தகவலும் கல்வியும் மட்டுமே, நிதி அல்லது வரி ஆலோசனை அல்ல. கிரிப்டோ விலைகள் வேகமாக மாறும்; பணத்தை இழக்கலாம். ஆப்பில் உள்ள சில எக்சேஞ்ச் இணைப்புகள் பரிந்துரை இணைப்புகள்.</span>
-    </p>
-    <div class="row">
-      <span>© BlockIndy</span>
-      <a href="/privacy.html"><span lang="en">Privacy</span><span lang="ta">தனியுரிமை</span></a>
-      <a href="/terms.html"><span lang="en">Terms</span><span lang="ta">விதிமுறைகள்</span></a>
-      <a href="/support.html"><span lang="en">Support</span><span lang="ta">உதவி</span></a>
-      <a href="mailto:blockindy@gmail.com">blockindy@gmail.com</a>
-      <a href="https://twitter.com/block_indy">X</a>
-      <a href="https://www.instagram.com/blockindy/">Instagram</a>
-      <a href="https://www.facebook.com/blockindy">Facebook</a>
-    </div>
-  </div>
-</footer>
+	</div> <!-- first section wrapper -->
 
-<script>
-  document.querySelectorAll('.toggle button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var lang = b.getAttribute('data-set');
-      document.documentElement.setAttribute('data-lang', lang);
-      document.documentElement.lang = lang;
-      try { localStorage.setItem('lang', lang); } catch (e) {}
-    });
-  });
-</script>
+
+	<!-- ==========================================================================================================
+													 ADVANTAGES
+		 ========================================================================================================== -->
+
+	<div class="blockindy-advantages-outer">
+		<div class="container">
+			<h1 class="second-title"><span class="span-perfect">Perfect</span> <span class="span-features">Features</span></h1>
+			<small>In Tamil and English</small>
+
+			<div class="row blockindy-advantages-grid-columns wow animated fadeIn" data-wow-delay="0.36s">
+
+				<div class="col-sm-4">
+					<img class="grid-image" src="img/icon-1.png" alt="Icon-1">
+					<h1 class="grid-title">Learn Trading</h1>
+					<p class="grid-desc">BlockIndy teaches crypto trading in 8 simple steps, with six short lessons and the latest CryptoTamil videos.</p>
+				</div>
+
+				<div class="col-sm-4">
+					<img class="grid-image" src="img/icon-2.png" alt="Icon-2">
+					<h1 class="grid-title">Compare Prices</h1>
+					<p class="grid-desc">Compare the prices of 24 cryptos across Indian exchanges, in rupees: the best price to buy and to sell.</p>
+				</div>
+
+				<div class="col-sm-4">
+					<img class="grid-image" src="img/icon-3.png" alt="Icon-3">
+					<h1 class="grid-title">Crypto Tax Calculator</h1>
+					<p class="grid-desc">Save your time with BlockIndy's Crypto Tax Calculator: 30% tax plus 4% cess, with the 1% TDS shown.</p>
+				</div>
+
+
+			</div>
+		</div>
+	</div>
+
+
+	<!-- ==========================================================================================================
+													  SLIDER
+		 ========================================================================================================== -->
+
+	<div class="blockindy-slider-outer wow fadeIn" data-wow-delay="0.36s">
+		<h1>SIMPLE WIDGETS</h1>
+		<small>Easy to Use</small>
+		<div class="container blockindy-slider-inner">
+
+			<div class="owl-carousel owl-theme">
+
+				<div class="item"><img src="img/intro.png" alt=""></div>
+				<div class="item"><img src="img/homepage.png" alt=""></div>
+				<div class="item"><img src="img/about.png" alt=""></div>
+				<div class="item"><img src="img/prices.png" alt=""></div>
+                <div class="item"><img src="img/Guide.png" alt=""></div>
+                <div class="item"><img src="img/exchanges.png" alt=""></div>
+                <div class="item"><img src="img/wallets.png" alt=""></div>
+			</div>
+
+		</div>
+	</div>
+
+
+	<!-- ==========================================================================================================
+													  FEATURES
+		 ========================================================================================================== -->
+
+	<div class="curved-bg-div wow animated fadeIn" data-wow-delay="0.15s"></div>
+	<div id="blockindy-features" class="blockindy-features-outer">
+		<div class="container">
+
+			<div class="row blockindy-features-grid-columns">
+
+				<div class="col-sm-6 in-order-1 wow animated fadeInLeft" data-wow-delay="0.22s">
+					<div class="col-sm-image-container">
+						<img class="img-float-left" src="img/prices.png" alt="smartphone-1">
+						<span class="span-new">NEW</span>
+						<span class="span-free">FREE</span>
+					</div>
+				</div>
+
+				<div class="col-sm-6 in-order-2 sm-6-content wow animated fadeInRight" data-wow-delay="0.22s">
+					<h1>Real-Time Price Comparison</h1>
+					<p>See the live rupee price of each coin on WazirX, CoinDCX and ZebPay side by side: the lowest price to buy, the highest to sell, and the gap between them. An exchange that doesn't answer shows "Unavailable" instead of an old number.</p>
+				<span class="circle circle-first"><i class="fas fa-less-than"></i></span>
+					<span class="circle circle-middle"><i class="fas fa-not-equal"></i></span>
+					<span class="circle circle-last"><i class="fas fa-greater-than"></i></span>
+				</div>
+
+				<div class="col-sm-6 in-order-3 sm-6-content wow animated fadeInLeft" data-wow-delay="0.22s">
+					<h1>BlockIndy Pro: Your Crypto Tax, Sorted</h1>
+					<p>Record your sales and share each financial year's totals as a spreadsheet laid out like the crypto (VDA) schedule of the income-tax return. Pro also has no ads, a portfolio valued at today's best Indian price, and an unlimited watchlist.</p>
+
+
+                    		<span class="circle circle-first"><i class="fas fa-calculator"></i></span>
+					<span class="circle circle-middle"><i class="fas fa-chart-pie"></i></span>
+					<span class="circle circle-last"><i class="fas fa-ban"></i></span>
+				</div>
+
+				<div class="col-sm-6 in-order-4 wow animated fadeInRight" data-wow-delay="0.22s">
+
+					<img class="img-float-right" src="img/taxreport.png" alt="BlockIndy yearly tax report">
+
+				</div>
+
+				<div class="col-sm-6 in-order-5 wow animated fadeInLeft" data-wow-delay="0.22s">
+					<div class="col-sm-image-container">
+						<img class="img-float-left" src="img/Guide.png" alt="smartphone-3">
+						<span class="span-data">EASY</span>
+						<span class="span-percent">100%</span>
+					</div>
+				</div>
+				<div class="col-sm-6 in-order-6 sm-6-content wow animated fadeInRight" data-wow-delay="0.22s">
+					<h1>Comprehensive Trading Guide</h1>
+					<p>BlockIndy teaches trading in 8 simple steps, in Tamil or English, with lessons from Bitcoin basics to spotting scams.</p>
+					<span class="circle circle-first"><i class="fas fa-chart-line"></i></span>
+					<span class="circle circle-middle">8</span>
+					<span class="circle circle-last"><i class="far fa-chart-bar"></i></span>
+
+				</div>
+
+
+
+
+			</div> <!-- row -->
+
+
+		</div>
+	</div>
+
+
+	<!-- ==========================================================================================================
+													  REVIEWS
+		 ========================================================================================================== -->
+
+	<div id="blockindy-reviews" class="blockindy-reviews-outer">
+		<h1>What people are saying</h1>
+		<small>Reviews</small>
+		<div class="container blockindy-reviews-inner">
+			<div class="row justify-content-center">
+				<div class="col-sm-5 wow fadeIn animated" data-wow-delay="0.25s">
+					<img class="float-left" src="img/quotes-1.jpg" alt="Quote 1">
+					<p class="testimonial-desc">Very Useful App, Mandatory for all Crypto Enthusiasts.</p>
+					<small class="testimonial-author">Shakti Prakash</small>
+					<img class="float-right" src="img/quotes-2.jpg" alt="Quote 2">
+				</div>
+				<div class="col-sm-5 testimonial-2 wow fadeIn animated" data-wow-delay="0.67s">
+					<img class="float-left" src="img/quotes-1.jpg" alt="Quote 1">
+					<p class="testimonial-desc">Excellent app, great knowledgte shared.</p>
+					<small class="testimonial-author">Wajid Khan</small>
+					<img class="float-right" src="img/quotes-2.jpg" alt="Quote 2">
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+
+	<!-- ==========================================================================================================
+                                                 BOTTOM
+    ========================================================================================================== -->
+
+	<div id="blockindy-download" class="blockindy-bottom-outer">
+		<div class="overlay">
+			<div class="container blockindy-bottom-inner">
+				<div class="row">
+					<div class="col-sm-6">
+						<h1>How to download the app?</h1>
+						<p>Download BlockIndy free on the App Store and Google Play.</p>
+						<a class="wow fadeIn animated" data-wow-delay="0.25s" href="https://apps.apple.com/app/id1551310422"><img class="app-store-btn" src="img/app-store-icon.png" alt="App Store Icon"></a>
+						<a class="wow fadeIn animated" data-wow-delay="0.67s" href="https://play.google.com/store/apps/details?id=cryptotamil.blockindy"><img class="google-play-btn" src="img/google-play-icon.png" alt="Google Play Icon"></a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- ==========================================================================================================
+                                               SECTION 7 - SUB FOOTER
+    ========================================================================================================== -->
+
+	<footer class="footer-outer">
+		<div class="container footer-inner">
+
+			<div class="footer-three-grid wow fadeIn animated" data-wow-delay="0.66s">
+				<div class="column-1-3">
+					<h1>BlockIndy</h1>
+				</div>
+				<div class="column-2-3">
+					<nav class="footer-nav">
+						<ul>
+							<a href="#" onclick="$('#blockindy-hero-wrapper').goTo();return false;"><li>Home</li></a>
+							<a href="#" onclick="$('#blockindy-features').goTo();return false;"><li>Features</li></a>
+							<a href="#" onclick="$('#blockindy-reviews').goTo();return false;"><li>Reviews</li></a>
+							<a href="#" onclick="$('#blockindy-download').goTo();return false;"><li class="active">Download</li></a>
+						</ul>
+					</nav>
+				</div>
+				<div class="column-3-3">
+					<div class="social-icons-footer">
+						<a href="https://www.facebook.com/BlockIndy"><i class="fab fa-facebook-f"></i></a>
+					<a href="https://www.instagram.com/BlockIndy"><i class="fab fa-instagram"></i></a>
+					<a href="https://www.twitter.com/Block_Indy"><i class="fab fa-twitter"></i></a>
+                    <a href="https://t.me/CryptoTamil"><i class="fab fa-telegram"></i></a>
+                    <a href="https://www.youtube.com/channel/UCxiL2h-npLH8McaG3FheTUg"><i class="fab fa-youtube"></i></a>
+
+					</div>
+				</div>
+			</div>
+
+			<span class="border-bottom-footer"></span>
+
+			<p class="copyright">&copy; 2026 BlockIndy. All rights reserved. Design by <a href="https://youtube.com/cryptotamil" target="_blank">CryptoTamil.</a><br><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a> · <a href="/support.html">Support</a><br>BlockIndy is information and education, not financial or tax advice. Some exchange links in the app are referral links.</p>
+		</div>
+	</footer>
+
+
+
+
+</div> <!-- main page wrapper -->
+
+	<script src="js/jquery.min.js"></script>
+	<script src="js/bootstrap.js"></script>
+	<script src="js/owl.carousel.js"></script>
+	<script src="js/wow.min.js"></script>
+	<script src="js/main.js"></script>
 </body>
 </html>
