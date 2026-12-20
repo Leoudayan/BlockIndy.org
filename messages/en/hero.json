@@ -9,5 +9,23 @@
 		"os": "iOS {os}+",
 		"android": "Android {android}+",
 		"updated": "Updated {date}"
-	}
+	},
+	"headline": {
+		"lead": "Your crypto companion,",
+		"accent": "built for India."
+	},
+	"facts": [
+		{
+			"value": "24",
+			"label": "coins priced in ₹"
+		},
+		{
+			"value": "3",
+			"label": "Indian exchanges compared"
+		},
+		{
+			"value": "6",
+			"label": "lessons in Tamil and English"
+		}
+	]
 }

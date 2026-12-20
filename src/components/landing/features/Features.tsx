@@ -12,8 +12,8 @@ export async function Features({ locale }: { locale: Locale }) {
 	if (!items.length) return null;
 
 	return (
-		<Section id="features" title={t("title")}>
-			<div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+		<Section id="features" title={t("title")} stacked>
+			<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 				{items.map((feature, i) => (
 					<FeatureItem key={feature.title} feature={feature} index={i} />
 				))}

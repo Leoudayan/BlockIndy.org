@@ -9,16 +9,16 @@ which GitHub Pages serves at https://blockindy.org.
 
 ## Where things are
 
-| What | Where |
-| --- | --- |
-| Page text | `messages/en/*.json` and `messages/ta/*.json` (same keys in both; the build fails if Tamil misses one) |
-| Prices, FAQ, features, reviews | `messages/<lang>/pricing.json`, `faq.json`, `features.json`, `reviews.json` |
-| Store links, versions, social links, screenshots | `src/lib/config/site.ts` |
-| Colours | `src/app/globals.css` (BlockIndy's logo green, mint and orange) |
-| Privacy, Terms, Support | `public/privacy.html`, `public/terms.html`, `public/support.html`, copied as they are |
-| AdMob file and domain | `public/app-ads.txt`, `public/CNAME` |
-| App screenshots | `public/assets/screenshots/*.webp` (540 x 1170) |
-| Link-preview picture | `public/og.png` (1200 x 630) |
+| What                                             | Where                                                                                                  |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Page text                                        | `messages/en/*.json` and `messages/ta/*.json` (same keys in both; the build fails if Tamil misses one) |
+| Prices, FAQ, features, reviews                   | `messages/<lang>/pricing.json`, `faq.json`, `features.json`, `reviews.json`                            |
+| Store links, versions, social links, screenshots | `src/lib/config/site.ts`                                                                               |
+| Colours                                          | `src/app/globals.css` (BlockIndy's logo green, mint and orange)                                        |
+| Privacy, Terms, Support                          | `public/privacy.html`, `public/terms.html`, `public/support.html`, copied as they are                  |
+| AdMob file and domain                            | `public/app-ads.txt`, `public/CNAME`                                                                   |
+| App screenshots                                  | `public/assets/screenshots/*.webp` (540 x 1170)                                                        |
+| Link-preview picture                             | `public/og.png` (1200 x 630)                                                                           |
 
 ## Build and look at it
 

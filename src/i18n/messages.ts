@@ -3,6 +3,7 @@ import faq from "../../messages/en/faq.json";
 import features from "../../messages/en/features.json";
 import hero from "../../messages/en/hero.json";
 import layout from "../../messages/en/layout.json";
+import learn from "../../messages/en/learn.json";
 import legal from "../../messages/en/legal.json";
 import pricing from "../../messages/en/pricing.json";
 import reviews from "../../messages/en/reviews.json";
@@ -15,6 +16,7 @@ import faqTa from "../../messages/ta/faq.json";
 import featuresTa from "../../messages/ta/features.json";
 import heroTa from "../../messages/ta/hero.json";
 import layoutTa from "../../messages/ta/layout.json";
+import learnTa from "../../messages/ta/learn.json";
 import legalTa from "../../messages/ta/legal.json";
 import pricingTa from "../../messages/ta/pricing.json";
 import reviewsTa from "../../messages/ta/reviews.json";
@@ -31,6 +33,7 @@ export const messages = {
 	features,
 	hero,
 	layout,
+	learn,
 	legal,
 	pricing,
 	reviews,
@@ -48,6 +51,7 @@ const messagesTa: Messages = {
 	features: featuresTa,
 	hero: heroTa,
 	layout: layoutTa,
+	learn: learnTa,
 	legal: legalTa,
 	pricing: pricingTa,
 	reviews: reviewsTa,

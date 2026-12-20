@@ -1,6 +1,7 @@
 import { Faq } from "@/components/landing/faq";
 import { Features } from "@/components/landing/features";
 import { Hero } from "@/components/landing/hero";
+import { Learn } from "@/components/landing/learn";
 import { Pricing } from "@/components/landing/pricing";
 import { Reviews } from "@/components/landing/reviews";
 import { Screenshots } from "@/components/landing/screenshots";
@@ -26,9 +27,18 @@ export async function HomeContent({ locale }: { locale: Locale }) {
 			<JsonLd data={websiteJsonLd(app)} />
 			<JsonLd data={softwareApplicationJsonLd(app)} />
 			<JsonLd data={faqPageJsonLd(faq)} />
-			<Hero app={app} screenshot={heroScreenshot} locale={locale} />
+			<Hero
+				app={app}
+				screenshot={heroScreenshot}
+				backScreenshot={gallery.find((s) => s.endsWith("/portfolio.webp"))}
+				locale={locale}
+			/>
 			{gallery.length > 0 && <Screenshots images={gallery} />}
 			<Features locale={locale} />
+			<Learn
+				locale={locale}
+				screenshot={gallery.find((s) => s.endsWith("/guide.webp"))}
+			/>
 			<Pricing locale={locale} />
 			<Reviews locale={locale} />
 			<Faq locale={locale} />

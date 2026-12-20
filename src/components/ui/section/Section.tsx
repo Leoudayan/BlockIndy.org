@@ -8,7 +8,7 @@ interface SectionProps {
 	children: React.ReactNode;
 }
 
-const BASE = "scroll-mt-8 border-t border-line py-16 md:py-24";
+const BASE = "scroll-mt-20 border-t border-line py-16 md:py-24";
 
 export function Section({
 	id,

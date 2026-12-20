@@ -15,11 +15,11 @@ export function FeatureItem({
 }) {
 	const Icon = getIcon(feature.icon);
 	return (
-		<div className="flex gap-4 border-t border-line py-6 first:border-t-0 md:[&:nth-child(2)]:border-t-0">
+		<div className="flex gap-4 rounded-card border border-line bg-surface p-5 transition-shadow hover:shadow-lg hover:shadow-[rgb(10_98_86/0.08)] md:p-6">
 			<span
-				className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-control ${TILES[index % 2]}`}
+				className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${TILES[index % 2]}`}
 			>
-				<Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+				<Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
 			</span>
 			<div>
 				<h3 className="mb-2 text-base font-medium text-ink">{feature.title}</h3>

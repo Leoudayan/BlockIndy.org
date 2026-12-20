@@ -2,6 +2,7 @@
 	"skipLink": "Skip to content",
 	"nav": {
 		"features": "Features",
+		"learn": "Learn",
 		"screenshots": "Screenshots",
 		"pricing": "Pricing",
 		"reviews": "Reviews",
@@ -40,5 +41,10 @@
 	"language": {
 		"switchTo": "தமிழ்",
 		"switchLabel": "இந்தப் பக்கத்தைத் தமிழில் படிக்க"
+	},
+	"header": {
+		"home": "BlockIndy home",
+		"nav": "Main",
+		"getApp": "Get the app"
 	}
 }
