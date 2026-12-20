@@ -16,7 +16,7 @@ export function LanguageSwitch({ to, href }: { to: Locale; href: string }) {
 					localStorage.setItem(LANGUAGE_KEY, to);
 				} catch {}
 			}}
-			className="control inline-flex h-9 items-center px-3 text-sm font-medium"
+			className="control inline-flex h-10 items-center px-3 text-sm font-medium"
 		>
 			{t("switchTo")}
 		</a>

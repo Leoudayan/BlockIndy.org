@@ -15,7 +15,7 @@ export function HeroSkyline() {
 			aria-hidden
 			viewBox="0 0 1200 150"
 			preserveAspectRatio="xMidYMax slice"
-			className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-28 w-full text-[var(--brand-1)] opacity-[0.13] sm:h-36 dark:text-[#6ee0b8] dark:opacity-[0.08]"
+			className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-28 w-full text-[var(--brand-1)] opacity-[0.13] sm:h-36 lg:h-auto dark:text-[#6ee0b8] dark:opacity-[0.08]"
 			fill="currentColor"
 		>
 			{/* Low buildings */}

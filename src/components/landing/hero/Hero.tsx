@@ -34,9 +34,9 @@ export async function Hero({
 	return (
 		<section
 			aria-labelledby="hero-title"
-			className="relative isolate grid min-h-[calc(100svh-6.5rem)] items-center overflow-x-clip gap-12 pb-0 pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-0 xl:gap-24"
+			className="relative isolate grid min-h-[calc(100svh-6.5rem)] grid-cols-1 items-center overflow-x-clip gap-12 pb-0 pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-0 xl:gap-24"
 		>
-			<div className="relative z-10 flex flex-col items-start lg:py-14">
+			<div className="relative z-10 flex min-w-0 flex-col items-start lg:py-10">
 				<p
 					style={staggerStyle(1)}
 					className="rise mb-5 inline-flex items-center gap-2 rounded-full bg-[var(--tile-orange-bg)] px-3 py-1 text-sm font-medium text-[var(--tile-orange-fg)]"
@@ -80,14 +80,14 @@ export async function Hero({
 
 				<p
 					style={staggerStyle(3)}
-					className="rise mb-8 max-w-lg text-lg leading-relaxed text-ink-2 xl:max-w-xl xl:text-xl"
+					className="rise hero-lede mb-8 max-w-lg text-lg leading-relaxed text-ink-2 xl:max-w-xl xl:text-xl"
 				>
 					{app.description}
 				</p>
 
 				<ul
 					style={staggerStyle(3)}
-					className="rise mb-8 grid w-full max-w-lg grid-cols-3 gap-2 sm:gap-3"
+					className="rise hero-facts mb-8 grid w-full max-w-lg grid-cols-3 gap-2 sm:gap-3"
 				>
 					{facts.map((fact) => (
 						<li
