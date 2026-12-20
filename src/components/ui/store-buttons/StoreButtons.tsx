@@ -1,9 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { FaApple, FaGooglePlay } from "react-icons/fa";
+import type { Locale } from "@/i18n/config";
 
 interface StoreButtonsProps {
 	storeLinks: { apple: string; google: string };
 	compact?: boolean;
+	locale: Locale;
 }
 
 const STORES = [
@@ -14,8 +16,9 @@ const STORES = [
 export async function StoreButtons({
 	storeLinks,
 	compact = false,
+	locale,
 }: StoreButtonsProps) {
-	const t = await getTranslations("common.stores");
+	const t = await getTranslations({ locale, namespace: "common.stores" });
 	const stores = STORES.filter(({ link }) => storeLinks[link]);
 	if (!stores.length) return null;
 

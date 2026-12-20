@@ -2,8 +2,8 @@
 export const COLORS = {
 	accent: "#0e7f6d",
 	accentDark: "#6ee0b8",
-	bg: "#f7f6f3",
-	bgDark: "#121211",
-	ink: "#1c1b19",
-	inkMuted: "#5e5b55",
+	bg: "#f5faf8",
+	bgDark: "#0c1513",
+	ink: "#10211d",
+	inkMuted: "#4b5e59",
 } as const;

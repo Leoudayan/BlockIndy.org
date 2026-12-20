@@ -1,10 +1,14 @@
 import "server-only";
+import type { Locale } from "@/i18n/config";
 import { getAppInfo } from "@/lib/app";
 import { SITE } from "@/lib/config/site";
 
 // Copy and legal text name the app, the contact and the OS versions with {tokens}, so each lives in one place.
-export async function fillPlaceholders<T>(value: T): Promise<T> {
-	const app = await getAppInfo();
+export async function fillPlaceholders<T>(
+	value: T,
+	locale: Locale,
+): Promise<T> {
+	const app = await getAppInfo(locale);
 	const tokens: Record<string, string> = {
 		name: app.name,
 		email: SITE.supportEmail,

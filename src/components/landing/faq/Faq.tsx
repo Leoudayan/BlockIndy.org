@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
+import type { Locale } from "@/i18n/config";
 import { getFaqEntries } from "@/lib/content";
 import { FaqItem } from "./FaqItem";
 
-export async function Faq() {
+export async function Faq({ locale }: { locale: Locale }) {
 	const [t, items] = await Promise.all([
-		getTranslations("faq"),
-		getFaqEntries(),
+		getTranslations({ locale, namespace: "faq" }),
+		getFaqEntries(locale),
 	]);
 	if (!items.length) return null;
 

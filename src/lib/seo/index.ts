@@ -1,6 +1,6 @@
 export {
-	homeMetadata,
 	notFoundMetadata,
+	pageMetadata,
 	rootMetadata,
 } from "./metadata";
 export {

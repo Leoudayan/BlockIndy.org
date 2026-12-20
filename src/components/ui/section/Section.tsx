@@ -19,12 +19,18 @@ export function Section({
 }: SectionProps) {
 	const headingId = `${id}-title`;
 	const heading = (
-		<h2
-			id={headingId}
-			className="text-3xl font-medium tracking-tight text-ink md:text-4xl xl:text-5xl"
-		>
-			{title}
-		</h2>
+		<>
+			<span
+				aria-hidden
+				className="mb-5 block h-1.5 w-12 rounded-full bg-[linear-gradient(90deg,var(--orange),#ffb15c)]"
+			/>
+			<h2
+				id={headingId}
+				className="text-3xl font-medium tracking-tight text-ink md:text-4xl xl:text-5xl"
+			>
+				{title}
+			</h2>
+		</>
 	);
 
 	if (stacked) {

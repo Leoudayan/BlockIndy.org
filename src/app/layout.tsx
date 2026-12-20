@@ -1,19 +1,22 @@
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Viewport } from "next";
+import { Noto_Sans_Tamil } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
-import { BackToTop } from "@/components/layout/back-to-top";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SkipLink } from "@/components/layout/skip-link";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { messages } from "@/i18n/messages";
+import { DEFAULT_LOCALE, STATIC_PROVIDER } from "@/i18n/config";
+import { MESSAGES } from "@/i18n/messages";
 import { COLORS } from "@/lib/brand/colors";
-import { rootMetadata } from "@/lib/seo";
 import { THEME_SCRIPT } from "@/utils/theme";
 import "./globals.css";
 
-export const generateMetadata = rootMetadata;
+// Geist has no Tamil letters; the browser takes them from this font and fetches it
+// only for pages that show Tamil.
+const notoTamil = Noto_Sans_Tamil({
+	subsets: ["tamil"],
+	weight: ["400", "500", "600"],
+	variable: "--font-tamil",
+	preload: false,
+});
 
 export const viewport: Viewport = {
 	width: "device-width",
@@ -26,40 +29,31 @@ export const viewport: Viewport = {
 	],
 };
 
-// Only what client components read; the rest of the messages stays on the server.
-const clientMessages = {
-	layout: messages.layout,
-	screenshots: messages.screenshots,
-	legal: messages.legal,
-};
-
-export default async function RootLayout({
+export default function RootLayout({
 	children,
 }: {
 	children: React.ReactNode;
 }) {
-	const locale = await getLocale();
-
+	const en = MESSAGES[DEFAULT_LOCALE];
+	// The Tamil page's <html lang> is set after the build (scripts/postbuild.mjs).
 	return (
 		<html
-			lang={locale}
-			className={`${GeistSans.variable} ${GeistMono.variable}`}
+			lang={DEFAULT_LOCALE}
+			className={`${GeistSans.variable} ${GeistMono.variable} ${notoTamil.variable}`}
 			suppressHydrationWarning
 		>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
 			</head>
 			<body>
-				<NextIntlClientProvider locale={locale} messages={clientMessages}>
-					<SkipLink />
-					<div className="relative mx-auto max-w-[1440px]">
-						<div className="absolute right-5 top-5 z-10 md:right-8 md:top-6">
-							<ThemeToggle />
-						</div>
-						{children}
-						<SiteFooter />
-					</div>
-					<BackToTop />
+				{/* English for the error pages; each page wraps itself in its own language. */}
+				<NextIntlClientProvider
+					{...STATIC_PROVIDER}
+					now={new Date()}
+					locale={DEFAULT_LOCALE}
+					messages={{ layout: en.layout }}
+				>
+					{children}
 				</NextIntlClientProvider>
 			</body>
 		</html>

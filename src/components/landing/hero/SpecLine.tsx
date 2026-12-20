@@ -1,19 +1,22 @@
 import { getFormatter, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
 
 interface SpecLineProps {
 	version?: string;
 	minimumOS?: string;
 	releaseDate?: string;
+	locale: Locale;
 }
 
 export async function SpecLine({
 	version,
 	minimumOS,
 	releaseDate,
+	locale,
 }: SpecLineProps) {
 	const [t, format] = await Promise.all([
-		getTranslations("hero.spec"),
-		getFormatter(),
+		getTranslations({ locale, namespace: "hero.spec" }),
+		getFormatter({ locale }),
 	]);
 
 	const parts = [

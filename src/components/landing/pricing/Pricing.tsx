@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
+import type { Locale } from "@/i18n/config";
 import { getPricingTiers } from "@/lib/content";
 import { TierCard } from "./TierCard";
 
-export async function Pricing() {
+export async function Pricing({ locale }: { locale: Locale }) {
 	const [t, tiers] = await Promise.all([
-		getTranslations("pricing"),
-		getPricingTiers(),
+		getTranslations({ locale, namespace: "pricing" }),
+		getPricingTiers(locale),
 	]);
 	if (!tiers.length) return null;
 

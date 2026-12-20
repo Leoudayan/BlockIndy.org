@@ -1,36 +1,20 @@
-import { Faq } from "@/components/landing/faq";
-import { Features } from "@/components/landing/features";
-import { Hero } from "@/components/landing/hero";
-import { Pricing } from "@/components/landing/pricing";
-import { Reviews } from "@/components/landing/reviews";
-import { Screenshots } from "@/components/landing/screenshots";
-import { JsonLd } from "@/components/seo/json-ld";
-import { getAppInfo } from "@/lib/app";
-import { getFaqEntries } from "@/lib/content";
-import {
-	faqPageJsonLd,
-	homeMetadata,
-	softwareApplicationJsonLd,
-	websiteJsonLd,
-} from "@/lib/seo";
+import { HomeContent } from "@/components/landing/home";
+import { LocaleShell } from "@/components/layout/locale-shell";
+import { LANGUAGE_KEY } from "@/i18n/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const generateMetadata = homeMetadata;
+export const generateMetadata = () => pageMetadata("en");
 
-export default async function HomePage() {
-	const [app, faq] = await Promise.all([getAppInfo(), getFaqEntries()]);
-	const [heroScreenshot, ...gallery] = app.screenshots;
-
+export default function Page() {
 	return (
-		<main id="main" className="px-5 md:px-8">
-			<JsonLd data={websiteJsonLd(app)} />
-			<JsonLd data={softwareApplicationJsonLd(app)} />
-			<JsonLd data={faqPageJsonLd(faq)} />
-			<Hero app={app} screenshot={heroScreenshot} />
-			{gallery.length > 0 && <Screenshots images={gallery} />}
-			<Features />
-			<Pricing />
-			<Reviews />
-			<Faq />
-		</main>
+		<LocaleShell locale="en">
+			{/* A phone set to Tamil opens the Tamil page, unless someone picked English. */}
+			<script
+				dangerouslySetInnerHTML={{
+					__html: `try{var l=localStorage.getItem("${LANGUAGE_KEY}");if(l==="ta"||(!l&&/^ta\\b/i.test(navigator.language)))location.replace("/ta/"+location.hash)}catch(e){}`,
+				}}
+			/>
+			<HomeContent locale="en" />
+		</LocaleShell>
 	);
 }

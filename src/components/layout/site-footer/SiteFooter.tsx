@@ -3,19 +3,29 @@ import { getTranslations } from "next-intl/server";
 import { SafeImage } from "@/components/ui/safe-image";
 import { SocialLinks } from "@/components/ui/social-links";
 import { StoreButtons } from "@/components/ui/store-buttons";
+import type { Locale } from "@/i18n/config";
 import { getAppInfo } from "@/lib/app";
 import { LEGAL_LINKS, NAV_LINKS } from "@/lib/config/nav";
 import { SITE } from "@/lib/config/site";
 import { FooterColumn, FooterLinks } from "./FooterColumn";
 
-export async function SiteFooter() {
-	const [app, t] = await Promise.all([getAppInfo(), getTranslations("layout")]);
+export async function SiteFooter({
+	home,
+	locale,
+}: {
+	home: string;
+	locale: Locale;
+}) {
+	const [app, t] = await Promise.all([
+		getAppInfo(locale),
+		getTranslations({ locale, namespace: "layout" }),
+	]);
 
 	return (
-		<footer className="border-t border-line px-5 pb-8 pt-12 md:px-8 md:pt-16">
+		<footer className="on-brand mt-8 rounded-t-[2rem] px-5 pb-8 pt-12 md:px-8 md:pt-16">
 			<div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-x-12">
 				<div className="col-span-2 flex flex-col gap-5 md:col-span-1">
-					<Link href="/" className="flex items-center gap-3">
+					<Link href={home} className="flex items-center gap-3">
 						<SafeImage
 							src={app.logo}
 							alt={t("footer.logoAlt", { name: app.name })}
@@ -31,14 +41,14 @@ export async function SiteFooter() {
 					<p className="max-w-xs text-sm leading-relaxed text-ink-2">
 						{app.description}
 					</p>
-					<StoreButtons storeLinks={app.storeLinks} compact />
+					<StoreButtons storeLinks={app.storeLinks} compact locale={locale} />
 				</div>
 
 				<FooterLinks
 					title={t("footer.product")}
 					links={NAV_LINKS.map(({ id, href }) => ({
 						label: t(`nav.${id}`),
-						href,
+						href: href.replace(/^\//, home),
 					}))}
 				/>
 				<FooterLinks

@@ -9,8 +9,20 @@ import reviews from "../../messages/en/reviews.json";
 import screenshots from "../../messages/en/screenshots.json";
 import seo from "../../messages/en/seo.json";
 import site from "../../messages/en/site.json";
+import commonTa from "../../messages/ta/common.json";
+import faqTa from "../../messages/ta/faq.json";
+import featuresTa from "../../messages/ta/features.json";
+import heroTa from "../../messages/ta/hero.json";
+import layoutTa from "../../messages/ta/layout.json";
+import legalTa from "../../messages/ta/legal.json";
+import pricingTa from "../../messages/ta/pricing.json";
+import reviewsTa from "../../messages/ta/reviews.json";
+import screenshotsTa from "../../messages/ta/screenshots.json";
+import seoTa from "../../messages/ta/seo.json";
+import siteTa from "../../messages/ta/site.json";
+import type { Locale } from "./config";
 
-// One file per namespace; a new language mirrors the folder and swaps the imports above.
+// One folder per language, one file per namespace.
 export const messages = {
 	common,
 	faq,
@@ -26,3 +38,22 @@ export const messages = {
 };
 
 export type Messages = typeof messages;
+
+const messagesTa: Messages = {
+	common: commonTa,
+	faq: faqTa,
+	features: featuresTa,
+	hero: heroTa,
+	layout: layoutTa,
+	legal: legalTa,
+	pricing: pricingTa,
+	reviews: reviewsTa,
+	screenshots: screenshotsTa,
+	seo: seoTa,
+	site: siteTa,
+};
+
+export const MESSAGES: Record<Locale, Messages> = {
+	en: messages,
+	ta: messagesTa,
+};

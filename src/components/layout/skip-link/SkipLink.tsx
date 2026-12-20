@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
 
-export async function SkipLink() {
-	const t = await getTranslations("layout");
+export async function SkipLink({ locale }: { locale: Locale }) {
+	const t = await getTranslations({ locale, namespace: "layout" });
 	return (
 		<a
 			href="#main"

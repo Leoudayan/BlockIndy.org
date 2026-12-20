@@ -1,6 +1,7 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
 import { cache } from "react";
+import type { Locale } from "@/i18n/config";
 import { SITE } from "@/lib/config/site";
 import { fetchStoreInfo } from "./store";
 
@@ -19,9 +20,10 @@ export interface AppInfo {
 }
 
 // Store data, when enabled, overrides the site config and the messages.
-export const getAppInfo = cache(async (): Promise<AppInfo> => {
+// Every caller names the language: the static build has no request to read it from.
+export const getAppInfo = cache(async (locale: Locale): Promise<AppInfo> => {
 	const [site, store] = await Promise.all([
-		getTranslations("site"),
+		getTranslations({ locale, namespace: "site" }),
 		fetchStoreInfo(),
 	]);
 

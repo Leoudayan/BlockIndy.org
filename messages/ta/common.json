@@ -1,0 +1,13 @@
+{
+	"ratingStars": "{max}-இல் {score} நட்சத்திரங்கள்",
+	"stores": {
+		"appStore": {
+			"eyebrow": "Download on the",
+			"name": "App Store"
+		},
+		"googlePlay": {
+			"eyebrow": "Get it on",
+			"name": "Google Play"
+		}
+	}
+}

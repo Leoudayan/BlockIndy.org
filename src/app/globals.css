@@ -3,25 +3,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-	--bg: #f7f6f3;
+	/* BlockIndy's logo: green #12937c to #0a6256, mint ring, orange coin #f5821f. */
+	--brand-1: #12937c;
+	--brand-2: #0a6256;
+	--orange: #f5821f;
+	--tile-green-bg: #e3f6ef;
+	--tile-green-fg: #0e7f6d;
+	--tile-orange-bg: #fdebd9;
+	--tile-orange-fg: #a04a08;
+	--bg: #f5faf8;
 	--surface: #ffffff;
-	--sunken: #efede8;
-	--ink: #1c1b19;
-	--ink-2: #5e5b55;
-	--ink-3: #6f6b64;
-	--line: rgb(28 27 25 / 0.1);
+	--sunken: #e8f4ef;
+	--ink: #10211d;
+	--ink-2: #4b5e59;
+	--ink-3: #5f746e;
+	--line: rgb(10 98 86 / 0.12);
 	--accent: #0e7f6d;
 	--accent-fg: #ffffff;
 }
 
 .dark {
-	--bg: #121211;
-	--surface: #1a1a18;
-	--sunken: #0d0d0c;
-	--ink: #f1efea;
-	--ink-2: #a8a49c;
-	--ink-3: #8a867e;
-	--line: rgb(241 239 234 / 0.1);
+	--brand-1: #0f8270;
+	--brand-2: #08493f;
+	--tile-green-bg: rgb(110 224 184 / 0.14);
+	--tile-green-fg: #6ee0b8;
+	--tile-orange-bg: rgb(245 130 31 / 0.16);
+	--tile-orange-fg: #ffab5e;
+	--bg: #0c1513;
+	--surface: #13211e;
+	--sunken: #08100e;
+	--ink: #eef6f3;
+	--ink-2: #a9bcb7;
+	--ink-3: #8ba29c;
+	--line: rgb(178 241 218 / 0.1);
 	--accent: #6ee0b8;
 	--accent-fg: #06261f;
 }
@@ -29,7 +43,7 @@
 @theme inline {
 	--breakpoint-xs: 410px;
 
-	--font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+	--font-sans: var(--font-geist-sans), var(--font-tamil), ui-sans-serif, system-ui, sans-serif;
 	--font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
 	--color-bg: var(--bg);
@@ -52,6 +66,11 @@
 @layer base {
 	body {
 		background-color: var(--bg);
+		/* A soft green glow behind the top of the page, a little orange on the left. */
+		background-image:
+			radial-gradient(900px 560px at 85% 0, rgb(18 147 124 / 0.16), transparent 70%),
+			radial-gradient(640px 420px at 0 520px, rgb(245 130 31 / 0.07), transparent 70%);
+		background-repeat: no-repeat;
 		color: var(--ink);
 		font-family: var(--font-sans);
 		-webkit-font-smoothing: antialiased;
@@ -74,6 +93,32 @@
 
 	.control {
 		@apply rounded-control border border-line bg-surface text-ink transition-colors duration-150 hover:bg-sunken;
+	}
+
+	/* White on the logo's green: the Pro card and the footer. */
+	.on-brand {
+		--ink: #ffffff;
+		--ink-2: rgb(255 255 255 / 0.88);
+		--ink-3: #c4ebdd;
+		--line: rgb(255 255 255 / 0.22);
+		--surface: rgb(255 255 255 / 0.1);
+		--sunken: rgb(255 255 255 / 0.18);
+		--accent: #f5821f;
+		--accent-fg: #06261f;
+		/* A shade deeper than the logo so white text stays readable (4.5:1 or more). */
+		background: linear-gradient(135deg, #0b6f60, #07443b);
+		color: var(--ink);
+	}
+
+	.brand-text {
+		background: linear-gradient(120deg, var(--brand-1) 10%, var(--brand-2) 90%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.dark .brand-text {
+		background-image: linear-gradient(120deg, #b2f1da 10%, #6ee0b8 90%);
 	}
 
 	.meta {
@@ -181,4 +226,17 @@ html.dark  { color-scheme: dark; }
 @media (max-width: 768px) {
 	.prose h1 { font-size: 2rem; margin-bottom: 1.5rem; }
 	.prose h2 { font-size: 1.375rem; margin-top: 2.5rem; }
+}
+
+/* Tamil letters join up; squeezed letter-spacing breaks them, and they need taller lines. */
+:lang(ta) [class*="tracking-"] {
+	letter-spacing: normal;
+}
+:lang(ta) h2,
+:lang(ta) h3 {
+	line-height: 1.35;
+}
+/* Tamil words run long: a step smaller, so section titles don't break into three lines. */
+:lang(ta) h2 {
+	font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
 }

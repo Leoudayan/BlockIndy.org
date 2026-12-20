@@ -6,8 +6,8 @@ export function TierCard({ tier }: { tier: Tier }) {
 		<div
 			className={`flex flex-col rounded-card border p-6 ${
 				tier.highlighted
-					? "border-ink bg-surface"
-					: "border-line bg-transparent"
+					? "on-brand border-transparent shadow-[0_18px_40px_-18px_rgb(10_98_86/0.55)]"
+					: "border-line bg-surface"
 			}`}
 		>
 			<div className="mb-6">
@@ -30,7 +30,7 @@ export function TierCard({ tier }: { tier: Tier }) {
 				{tier.features.map((feature) => (
 					<li key={feature} className="flex items-center gap-2.5 text-sm">
 						<FiCheck
-							className="h-4 w-4 shrink-0 text-ink-3"
+							className={`h-4 w-4 shrink-0 ${tier.highlighted ? "text-[#ffc58f]" : "text-[var(--tile-green-fg)]"}`}
 							strokeWidth={1.5}
 							aria-hidden
 						/>

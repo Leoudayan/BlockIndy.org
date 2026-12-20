@@ -36,5 +36,9 @@
 		"title": "Something went wrong",
 		"body": "The page failed to load.",
 		"retry": "Try again"
+	},
+	"language": {
+		"switchTo": "தமிழ்",
+		"switchLabel": "இந்தப் பக்கத்தைத் தமிழில் படிக்க"
 	}
 }

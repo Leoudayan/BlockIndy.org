@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getLocale } from "next-intl/server";
+import { DEFAULT_LOCALE } from "@/i18n/config";
 import { getAppInfo } from "@/lib/app";
 import { COLORS } from "@/lib/brand/colors";
 import { SITE } from "@/lib/config/site";
@@ -7,7 +7,8 @@ import { SITE } from "@/lib/config/site";
 export const dynamic = "force-static";
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
-	const [app, locale] = await Promise.all([getAppInfo(), getLocale()]);
+	const locale = DEFAULT_LOCALE;
+	const app = await getAppInfo(locale);
 
 	return {
 		name: app.name,

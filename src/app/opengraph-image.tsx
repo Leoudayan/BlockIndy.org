@@ -9,7 +9,7 @@ export const contentType = OG_CONTENT_TYPE;
 export const dynamic = "force-static";
 
 export default async function OpenGraphImage() {
-	const app = await getAppInfo();
+	const app = await getAppInfo("en");
 	return renderOgImage({
 		name: app.name,
 		title: app.name,

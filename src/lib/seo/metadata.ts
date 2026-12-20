@@ -1,15 +1,20 @@
 import "server-only";
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
-import { LOCALES, OPEN_GRAPH_LOCALES } from "@/i18n/config";
+import { getTranslations } from "next-intl/server";
+import {
+	DEFAULT_LOCALE,
+	LOCALE_HOME,
+	type Locale,
+	OPEN_GRAPH_LOCALES,
+} from "@/i18n/config";
 import { type AppInfo, getAppInfo } from "@/lib/app";
 import { SITE, STORE } from "@/lib/config/site";
 
-const languageAlternates = (path: string): Metadata["alternates"] => ({
-	canonical: path,
+const languageAlternates = (locale: Locale): Metadata["alternates"] => ({
+	canonical: LOCALE_HOME[locale],
 	languages: {
-		"x-default": path,
-		...Object.fromEntries(LOCALES.map((locale) => [locale, path])),
+		"x-default": LOCALE_HOME[DEFAULT_LOCALE],
+		...LOCALE_HOME,
 	},
 });
 
@@ -20,8 +25,8 @@ const baseOpenGraph = (locale: keyof typeof OPEN_GRAPH_LOCALES, app: AppInfo) =>
 		siteName: app.name,
 	}) as const;
 
-async function applyTitleTemplate(app: AppInfo, title: string) {
-	const seo = await getTranslations("seo");
+async function applyTitleTemplate(app: AppInfo, title: string, locale: Locale) {
+	const seo = await getTranslations({ locale, namespace: "seo" });
 	return seo("titleTemplate", { site: app.name }).replace("%s", title);
 }
 
@@ -31,8 +36,9 @@ async function socialMetadata(
 	title: string,
 	description: string,
 	path: string,
+	locale: Locale,
 ) {
-	const [locale, app] = await Promise.all([getLocale(), getAppInfo()]);
+	const app = await getAppInfo(locale);
 	return {
 		openGraph: {
 			...baseOpenGraph(locale, app),
@@ -44,11 +50,10 @@ async function socialMetadata(
 	} satisfies Metadata;
 }
 
-export async function rootMetadata(): Promise<Metadata> {
-	const [app, seo, locale] = await Promise.all([
-		getAppInfo(),
-		getTranslations("seo"),
-		getLocale(),
+export async function rootMetadata(locale: Locale): Promise<Metadata> {
+	const [app, seo] = await Promise.all([
+		getAppInfo(locale),
+		getTranslations({ locale, namespace: "seo" }),
 	]);
 
 	return {
@@ -77,22 +82,37 @@ export async function rootMetadata(): Promise<Metadata> {
 	};
 }
 
-export async function homeMetadata(): Promise<Metadata> {
-	const [app, seo] = await Promise.all([getAppInfo(), getTranslations("seo")]);
+async function homeMetadata(locale: Locale): Promise<Metadata> {
+	const [app, seo] = await Promise.all([
+		getAppInfo(locale),
+		getTranslations({ locale, namespace: "seo" }),
+	]);
 	const title = seo("title", { site: app.name, tagline: app.tagline });
+	const path = LOCALE_HOME[locale];
 	return {
 		title: { absolute: title },
 		description: app.description,
-		alternates: languageAlternates("/"),
-		...(await socialMetadata(title, app.description, "/")),
+		alternates: languageAlternates(locale),
+		...(await socialMetadata(title, app.description, path, locale)),
 	};
 }
 
+// The root layout has no language, so each page brings the shared fields as well.
+export async function pageMetadata(locale: Locale): Promise<Metadata> {
+	return { ...(await rootMetadata(locale)), ...(await homeMetadata(locale)) };
+}
+
 export async function notFoundMetadata(): Promise<Metadata> {
-	const [app, seo] = await Promise.all([getAppInfo(), getTranslations("seo")]);
+	const locale = DEFAULT_LOCALE;
+	const root = await rootMetadata(locale);
+	const [app, seo] = await Promise.all([
+		getAppInfo(locale),
+		getTranslations({ locale, namespace: "seo" }),
+	]);
 	return {
+		...root,
 		title: {
-			absolute: await applyTitleTemplate(app, seo("notFound.title")),
+			absolute: await applyTitleTemplate(app, seo("notFound.title"), locale),
 		},
 		description: seo("notFound.description"),
 	};
