@@ -9,6 +9,7 @@ import reviews from "../../messages/en/reviews.json";
 import screenshots from "../../messages/en/screenshots.json";
 import seo from "../../messages/en/seo.json";
 import site from "../../messages/en/site.json";
+import ticker from "../../messages/en/ticker.json";
 import commonTa from "../../messages/ta/common.json";
 import faqTa from "../../messages/ta/faq.json";
 import featuresTa from "../../messages/ta/features.json";
@@ -20,6 +21,7 @@ import reviewsTa from "../../messages/ta/reviews.json";
 import screenshotsTa from "../../messages/ta/screenshots.json";
 import seoTa from "../../messages/ta/seo.json";
 import siteTa from "../../messages/ta/site.json";
+import tickerTa from "../../messages/ta/ticker.json";
 import type { Locale } from "./config";
 
 // One folder per language, one file per namespace.
@@ -35,6 +37,7 @@ export const messages = {
 	screenshots,
 	seo,
 	site,
+	ticker,
 };
 
 export type Messages = typeof messages;
@@ -51,6 +54,7 @@ const messagesTa: Messages = {
 	screenshots: screenshotsTa,
 	seo: seoTa,
 	site: siteTa,
+	ticker: tickerTa,
 };
 
 export const MESSAGES: Record<Locale, Messages> = {
