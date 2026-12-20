@@ -1,0 +1,33 @@
+{
+	"title": "Common questions",
+	"items": [
+		{
+			"question": "Is BlockIndy free?",
+			"answer": "Yes. Prices, the portfolio tracker, the tax calculator and the lessons are free, with ads. BlockIndy Pro removes the ads and adds an unlimited watchlist and a yearly tax report."
+		},
+		{
+			"question": "Which phones does it work on?",
+			"answer": "iPhone with iOS {ios} or later, and Android {android} or later."
+		},
+		{
+			"question": "Does BlockIndy trade or hold my crypto?",
+			"answer": "No. It shows information and teaches. Trade buttons open the exchange's own website, and some of those links are referral links."
+		},
+		{
+			"question": "Is the tax figure tax advice?",
+			"answer": "No. It's a guide based on the Indian rules as we understand them on the date shown in the app. Check with a tax adviser before you file."
+		},
+		{
+			"question": "How do I restore BlockIndy Pro?",
+			"answer": "Open the Pro page (the badge at the top right) and tap Restore purchases, signed in to the same Apple ID or Google account you paid with."
+		},
+		{
+			"question": "What happens to my data?",
+			"answer": "There's no account and no BlockIndy server. Your watchlist and portfolio stay on your phone. The free version shows ads from Google; see the Privacy Policy."
+		},
+		{
+			"question": "How do I reach you?",
+			"answer": "Email {email}."
+		}
+	]
+}

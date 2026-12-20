@@ -1,0 +1,34 @@
+{
+	"title": "Free to use, Pro when you need more",
+	"items": [
+		{
+			"name": "Free",
+			"price": "₹0",
+			"description": "Everything most people need.",
+			"features": [
+				"Live price comparison",
+				"Portfolio tracker",
+				"Tax calculator",
+				"Lessons and videos",
+				"Watchlist of 5 coins"
+			],
+			"cta": "Get the app",
+			"ctaHref": "https://play.google.com/store/apps/details?id=cryptotamil.blockindy"
+		},
+		{
+			"name": "BlockIndy Pro",
+			"price": "₹99",
+			"period": "/month",
+			"description": "Or ₹999 a year, with a free week to start. Prices in other countries are set by your app store.",
+			"features": [
+				"Everything in Free",
+				"No ads",
+				"Unlimited watchlist",
+				"Yearly tax report, shared as a spreadsheet"
+			],
+			"cta": "Get Pro in the app",
+			"ctaHref": "https://play.google.com/store/apps/details?id=cryptotamil.blockindy",
+			"highlighted": true
+		}
+	]
+}

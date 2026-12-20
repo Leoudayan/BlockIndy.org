@@ -1,0 +1,35 @@
+{
+	"title": "What's inside",
+	"items": [
+		{
+			"title": "Compare prices in rupees",
+			"description": "Live INR prices for 24 coins from WazirX, CoinDCX and ZebPay: the lowest price to buy and the highest to sell, side by side.",
+			"icon": "FiTrendingUp"
+		},
+		{
+			"title": "Free portfolio tracker",
+			"description": "Add your buys and sales to see your average buy price, your gain or loss in ₹ and %, and today's move.",
+			"icon": "FiPieChart"
+		},
+		{
+			"title": "India crypto tax",
+			"description": "30% tax plus 4% cess on each sale, losses not set off, and the 1% TDS shown separately. Guidance, not tax advice.",
+			"icon": "FiPercent"
+		},
+		{
+			"title": "Learn in Tamil or English",
+			"description": "Six short lessons, from Bitcoin basics to spotting scams, and the latest CryptoTamil videos.",
+			"icon": "FiBookOpen"
+		},
+		{
+			"title": "Exchange profiles",
+			"description": "Indian and international exchanges, with their FIU-IND registration as of the date shown.",
+			"icon": "FiShield"
+		},
+		{
+			"title": "Private by design",
+			"description": "No sign-up. Your watchlist and portfolio stay on your phone.",
+			"icon": "FiLock"
+		}
+	]
+}
