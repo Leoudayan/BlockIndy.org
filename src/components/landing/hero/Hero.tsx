@@ -34,20 +34,9 @@ export async function Hero({
 	return (
 		<section
 			aria-labelledby="hero-title"
-			className="relative isolate grid min-h-[calc(100svh-6.5rem)] grid-cols-1 items-center overflow-x-clip gap-12 pb-0 pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-0 xl:gap-24"
+			className="relative isolate grid min-h-[min(calc(100svh-6.5rem),46rem)] grid-cols-1 items-center overflow-x-clip gap-12 pb-0 pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-0 xl:gap-24"
 		>
 			<div className="relative z-10 flex min-w-0 flex-col items-start lg:py-10">
-				<p
-					style={staggerStyle(1)}
-					className="rise mb-5 inline-flex items-center gap-2 rounded-full bg-[var(--tile-orange-bg)] px-3 py-1 text-sm font-medium text-[var(--tile-orange-fg)]"
-				>
-					<span
-						aria-hidden
-						className="h-0 w-0 border-x-[5px] border-b-[8px] border-x-transparent border-b-[var(--orange)]"
-					/>
-					{t("eyebrow")}
-				</p>
-
 				{app.rating.count > 0 && (
 					<div
 						style={staggerStyle(1)}
