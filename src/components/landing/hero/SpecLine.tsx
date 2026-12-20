@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
+import { SITE } from "@/lib/config/site";
 
 interface SpecLineProps {
 	version?: string;
@@ -22,6 +23,7 @@ export async function SpecLine({
 	const parts = [
 		version && t("version", { version }),
 		minimumOS && t("os", { os: minimumOS }),
+		SITE.minimumAndroid && t("android", { android: SITE.minimumAndroid }),
 		releaseDate &&
 			t("updated", {
 				date: format.dateTime(new Date(releaseDate), {

@@ -18,12 +18,25 @@ const languageAlternates = (locale: Locale): Metadata["alternates"] => ({
 	},
 });
 
-const baseOpenGraph = (locale: keyof typeof OPEN_GRAPH_LOCALES, app: AppInfo) =>
-	({
-		type: "website",
-		locale: OPEN_GRAPH_LOCALES[locale],
-		siteName: app.name,
-	}) as const;
+// A plain file, named on every page: a page's openGraph replaces its parent's,
+// image included, so an inherited image would vanish on /ta/.
+const shareImage = (app: AppInfo) => ({
+	url: "/og.png",
+	width: 1200,
+	height: 630,
+	type: "image/png",
+	alt: `${app.name}: ${app.tagline}`,
+});
+
+const baseOpenGraph = (
+	locale: keyof typeof OPEN_GRAPH_LOCALES,
+	app: AppInfo,
+) => ({
+	type: "website" as const,
+	locale: OPEN_GRAPH_LOCALES[locale],
+	siteName: app.name,
+	images: [shareImage(app)],
+});
 
 async function applyTitleTemplate(app: AppInfo, title: string, locale: Locale) {
 	const seo = await getTranslations({ locale, namespace: "seo" });
@@ -46,7 +59,12 @@ async function socialMetadata(
 			description,
 			url: path,
 		},
-		twitter: { card: "summary_large_image", title, description },
+		twitter: {
+			card: "summary_large_image",
+			title,
+			description,
+			images: [shareImage(app)],
+		},
 	} satisfies Metadata;
 }
 
@@ -78,7 +96,7 @@ export async function rootMetadata(locale: Locale): Promise<Metadata> {
 		// iOS turns numbers in the copy into phone links of its own.
 		formatDetection: { telephone: false, email: false, address: false },
 		openGraph: baseOpenGraph(locale, app),
-		twitter: { card: "summary_large_image" },
+		twitter: { card: "summary_large_image", images: [shareImage(app)] },
 	};
 }
 

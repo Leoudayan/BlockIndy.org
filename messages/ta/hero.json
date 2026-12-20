@@ -7,6 +7,7 @@
 	"spec": {
 		"version": "v{version}",
 		"os": "iOS {os}+",
+		"android": "Android {android}+",
 		"updated": "புதுப்பிப்பு {date}"
 	}
 }

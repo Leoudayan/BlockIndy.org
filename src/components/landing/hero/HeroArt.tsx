@@ -14,13 +14,13 @@ export function HeroArt() {
 			</defs>
 			<circle cx="300" cy="300" r="228" fill="url(#hero-disc)" />
 			<g fill="none" strokeWidth="24" strokeLinecap="round">
-				<path d="M530 167 A266 266 0 0 1 504 471" stroke="#e4fbf3" />
+				<path d="M504 129 A266 266 0 0 1 504 471" stroke="#e4fbf3" />
 				<path d="M453 518 A266 266 0 0 1 112 488" stroke="#b2f1da" />
-				<path d="M70 433 A266 266 0 0 1 82 147" stroke="#80e6c3" />
-				<path d="M129 96 A266 266 0 0 1 391 50" stroke="#b2f1da" />
+				<path d="M70 433 A266 266 0 0 1 55 196" stroke="#80e6c3" />
+				<path d="M175 65 A266 266 0 0 1 471 96" stroke="#b2f1da" />
 			</g>
-			<circle cx="471" cy="96" r="32" fill="#f5821f" />
-			<path d="M471 78 L488 108 L454 108 Z" fill="#ffffff" />
+			<circle cx="102" cy="122" r="32" fill="#f5821f" />
+			<path d="M102 104 L119 134 L85 134 Z" fill="#ffffff" />
 		</svg>
 	);
 }

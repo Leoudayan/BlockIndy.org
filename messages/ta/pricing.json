@@ -29,6 +29,20 @@
 			"cta": "ஆப்பில் Pro பெறுங்கள்",
 			"ctaHref": "https://play.google.com/store/apps/details?id=cryptotamil.blockindy",
 			"highlighted": true
+		},
+		{
+			"name": "BlockIndy Pro வாழ்நாள்",
+			"price": "₹4,999",
+			"period": "ஒருமுறை மட்டும்",
+			"badge": "ஒருமுறைக் கட்டணம்",
+			"description": "ஒருமுறை செலுத்தி Pro-வை என்றும் வைத்திருங்கள். இது சந்தா அல்ல; புதுப்பிக்கப்படாது.",
+			"features": [
+				"Pro-வில் உள்ள அனைத்தும்",
+				"ஒரே கட்டணம், புதுப்பித்தல் இல்லை",
+				"அதே ஸ்டோர் கணக்குடன் புதிய போனில் மீட்டெடுக்கலாம்"
+			],
+			"cta": "ஆப்பில் வாழ்நாள் Pro பெறுங்கள்",
+			"ctaHref": "https://play.google.com/store/apps/details?id=cryptotamil.blockindy"
 		}
 	]
 }

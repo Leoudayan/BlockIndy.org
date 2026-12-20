@@ -13,7 +13,7 @@ export async function Pricing({ locale }: { locale: Locale }) {
 
 	return (
 		<Section id="pricing" title={t("title")} stacked>
-			<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+			<div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
 				{tiers.map((tier) => (
 					<TierCard key={tier.name} tier={tier} />
 				))}
