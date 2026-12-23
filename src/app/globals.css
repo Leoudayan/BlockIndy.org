@@ -241,6 +241,14 @@ html.dark  { color-scheme: dark; }
 	font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
 }
 
+/* The Learn box is narrower than the page: below 400 px this keeps its longest word
+   (கற்றுக்கொள்ளுங்கள்) inside the box. */
+@media (max-width: 399.98px) {
+	:lang(ta) #learn-title {
+		font-size: calc((100vw - 5.5rem) / 12);
+	}
+}
+
 /* Tamil runs longer: smaller hero text keeps the longest word (இந்தியாவுக்காக) inside a 320 px
    phone and the Google Play button above the fold on a 1280 x 800 laptop. */
 :lang(ta) .hero-title {

@@ -29,7 +29,10 @@ export async function Hero({
 		getFormatter({ locale }),
 	]);
 
-	const facts = t.raw("facts") as { value: string; label: string }[];
+	const facts = (["coins", "exchanges", "lessons"] as const).map((key) => ({
+		value: t(`facts.${key}.value`),
+		label: t(`facts.${key}.label`),
+	}));
 
 	return (
 		<section

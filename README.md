@@ -35,8 +35,8 @@ python3 -m http.server 8793 --directory out            # http://localhost:8793
 Publishing replaces the live site, so check the build first.
 
 1. Build as above.
-2. Copy `out/` over the files on the `master` branch of this repository, keeping `LICENSE*`,
-   `README*` and `.github/` there.
+2. Copy `out/` over the files on the `master` branch of this repository, keeping
+   `THIRD-PARTY-NOTICES.txt`, `README.md` and `.github/` there.
 3. Commit and push `master`. The GitHub job `.github/workflows/pages.yml` publishes it in a minute or two.
 
 ## The price strip
@@ -50,6 +50,8 @@ and publishes the site with a fresh `prices.json`. The copies of both files kept
 - GitHub Pages must be set to publish from GitHub Actions (Settings → Pages → Source).
 - If both exchanges fail, the job keeps the last prices; the strip hides itself once they are
   6 hours old, so it never shows stale prices.
+- GitHub delays or skips scheduled jobs when it is busy, so prices can be hours old. The strip shows
+  the time of its last update.
 - GitHub turns scheduled jobs off in a public repository after 60 days without a push. It emails a
   warning first; Actions → "Publish blockindy.org" → Enable turns it back on.
 - To see the strip locally, run `node deploy/fetch-prices.mjs out/prices.json` after building.

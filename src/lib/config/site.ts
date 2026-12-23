@@ -26,9 +26,9 @@ export const SITE = {
 	category: "FinanceApplication",
 	manifestCategories: ["finance", "education"],
 	operatingSystem: "iOS, Android",
-	// An empty link hides its store button.
+	// An empty Google link hides its button.
 	storeLinks: {
-		// Empty until 2.0 is live on the App Store.
+		// Empty until 2.0 is live on the App Store; until then its button says "Coming soon".
 		apple: "",
 		google:
 			"https://play.google.com/store/apps/details?id=cryptotamil.blockindy",
@@ -45,7 +45,7 @@ export const SITE = {
 	// An empty list hides the "Follow us" column.
 	social: [
 		{
-			url: "https://www.youtube.com/channel/UCxiL2h-npLH8McaG3FheTUg",
+			url: "https://www.youtube.com/@CryptoTamil",
 			icon: "RiYoutubeFill",
 			label: "YouTube",
 		},

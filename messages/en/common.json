@@ -3,6 +3,7 @@
 	"stores": {
 		"appStore": {
 			"eyebrow": "Download on the",
+			"soon": "Coming soon",
 			"name": "App Store"
 		},
 		"googlePlay": {

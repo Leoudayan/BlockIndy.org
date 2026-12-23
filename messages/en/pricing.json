@@ -19,7 +19,7 @@
 			"name": "BlockIndy Pro",
 			"price": "₹99",
 			"period": "/month",
-			"description": "Or ₹999 a year, with a free week to start. Prices in other countries are set by your app store.",
+			"description": "Or ₹999 a year, with the first week free for new subscribers. Prices in other countries are set by your app store.",
 			"features": [
 				"Everything in Free",
 				"No ads",
@@ -35,7 +35,7 @@
 			"price": "₹4,999",
 			"period": "once",
 			"badge": "Pay once",
-			"description": "Pay once and keep Pro for good. It is not a subscription and never renews.",
+			"description": "Pay once and keep Pro for as long as BlockIndy offers it. It is not a subscription and never renews.",
 			"features": [
 				"Everything in Pro",
 				"One payment, no renewals",

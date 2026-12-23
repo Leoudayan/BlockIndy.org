@@ -6,7 +6,8 @@ on:
   push:
     branches: [master]
   schedule:
-    - cron: "*/15 * * * *"
+    # Off the quarter hours: GitHub delays or skips scheduled jobs most when many start at once.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:

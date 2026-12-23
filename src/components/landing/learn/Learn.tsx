@@ -22,7 +22,7 @@ export async function Learn({
 			aria-labelledby="learn-title"
 			className="scroll-mt-20 py-8 md:py-12"
 		>
-			<div className="relative isolate grid items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#e4fbf3,#b2f1da)] px-6 pt-10 md:px-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:pt-0 dark:bg-[linear-gradient(135deg,#13211e,#0f2f29)]">
+			<div className="relative isolate grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#e4fbf3,#b2f1da)] px-6 pt-10 md:px-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:pt-0 dark:bg-[linear-gradient(135deg,#13211e,#0f2f29)]">
 				<div className="lg:py-14">
 					<span
 						aria-hidden
@@ -55,9 +55,12 @@ export async function Learn({
 							href={YOUTUBE}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="control inline-flex h-11 items-center gap-2.5 px-4 text-sm font-medium"
+							className="control inline-flex min-h-11 items-center gap-2.5 px-4 py-2 text-sm font-medium"
 						>
-							<FaYoutube className="h-5 w-5 text-[#e62117]" aria-hidden />
+							<FaYoutube
+								className="h-5 w-5 shrink-0 text-[#e62117]"
+								aria-hidden
+							/>
 							{t("youtube")}
 						</a>
 					)}

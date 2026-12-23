@@ -14,7 +14,7 @@ export function TierCard({ tier }: { tier: Tier }) {
 				<div className="mb-4 flex items-center justify-between gap-3">
 					<h3 className="text-sm font-medium text-ink">{tier.name}</h3>
 					{tier.badge && (
-						<span className="rounded-full bg-[var(--tile-orange-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--tile-orange-fg)]">
+						<span className="shrink-0 whitespace-nowrap rounded-full bg-[var(--tile-orange-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--tile-orange-fg)]">
 							{tier.badge}
 						</span>
 					)}

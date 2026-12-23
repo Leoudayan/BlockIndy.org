@@ -12,18 +12,18 @@
 		"lead": "Your crypto companion,",
 		"accent": "built for India."
 	},
-	"facts": [
-		{
+	"facts": {
+		"coins": {
 			"value": "24",
 			"label": "coins priced in ₹"
 		},
-		{
+		"exchanges": {
 			"value": "3",
 			"label": "Indian exchanges compared"
 		},
-		{
+		"lessons": {
 			"value": "6",
 			"label": "lessons in Tamil and English"
 		}
-	]
+	}
 }

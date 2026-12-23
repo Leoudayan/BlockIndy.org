@@ -54,6 +54,22 @@ export async function StoreButtons({
 					</a>
 				);
 			})}
+			{/* Not out yet: greyed text, with no link to press. */}
+			{!storeLinks.apple && (
+				<div
+					className={`flex items-center gap-3 ${size} rounded-control border border-line text-ink-3`}
+				>
+					<FaApple className="h-5 w-5 shrink-0" />
+					<span className="text-left">
+						<span className="block text-[11px] leading-tight">
+							{t("appStore.soon")}
+						</span>
+						<span className={`block font-medium leading-tight ${label}`}>
+							{t("appStore.name")}
+						</span>
+					</span>
+				</div>
+			)}
 		</div>
 	);
 }
