@@ -1,3 +1,7 @@
+This website is built on the App Landing template by bohd4nx
+(https://github.com/bohd4nx/app-landing). The licence below covers that template only, not the
+BlockIndy name, logo, lessons, text or pictures: see https://blockindy.org/terms.html
+
 MIT License
 
 Copyright (c) 2024-2026 Bohdan (https://bohd4n.dev/)
