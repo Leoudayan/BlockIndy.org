@@ -1,12 +1,12 @@
 # Copied to .github/workflows/pages.yml on master. Publishes master to GitHub Pages on every
-# push and every 15 minutes, with a fresh prices.json for the price strip.
+# push and about every 15 minutes, with a fresh prices.json for the price strip.
 name: Publish blockindy.org
 
 on:
   push:
     branches: [master]
   schedule:
-    # Off the quarter hours: GitHub delays or skips scheduled jobs most when many start at once.
+    # Only the back-up: GitHub skips most of these. It restarts the updates if the job "next" fails.
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
@@ -15,14 +15,14 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # One publish at a time. The wait below is not part of it, so it never holds up a push.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -39,3 +39,36 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Every run starts the next one itself, 15 minutes later. The wait is the timer of the
+  # "price-timer" environment (Settings → Environments); a job waiting there uses no machine.
+  next:
+    needs: publish
+    # Also after a failed publish, so one bad run doesn't end the chain.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: price-timer
+      deployment: false
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          retry() { for i in 1 2 3; do "$@" && return; sleep 20; done; return 1; }
+          read -r newest created < <(retry gh run list --workflow pages.yml --limit 1 \
+            --json databaseId,createdAt --jq '.[0] | "\(.databaseId) \(.createdAt | fromdate)"')
+          if [ "$newest" != "$GITHUB_RUN_ID" ]; then
+            # A push or the schedule came in between: only the newest run goes on.
+            echo "Run $newest is newer and starts the next update."
+          elif [ $(($(date +%s) - created)) -lt 800 ]; then
+            # Without the wait this would run non-stop.
+            echo "::error::No 15-minute wait. Set it in Settings → Environments → price-timer."
+            exit 1
+          else
+            retry gh workflow run pages.yml --ref master
+          fi
