@@ -22,6 +22,8 @@ export const SITE = {
 	url: resolveSiteUrl(),
 	supportEmail: "blockindy@gmail.com",
 	logo: "/logo.png",
+	// The same picture, light enough for the header and the footer.
+	logoSmall: "/icon-192.png",
 	// schema.org applicationCategory, and the manifest's own list of categories.
 	category: "FinanceApplication",
 	manifestCategories: ["finance", "education"],

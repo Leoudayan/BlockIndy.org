@@ -5,9 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Section } from "@/components/ui/section";
+import type { Screenshot } from "./Screenshots";
 
 interface GalleryProps {
-	images: string[];
+	images: Screenshot[];
 	onOpen: (index: number) => void;
 }
 
@@ -74,20 +75,20 @@ export function Gallery({ images, onOpen }: GalleryProps) {
 				className="scroll-thin -mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-4 md:-mx-8 md:scroll-px-8 md:px-8"
 			>
 				<div className="flex gap-4">
-					{images.map((src, index) => (
+					{images.map(({ src, alt }, index) => (
 						<button
 							key={src}
 							type="button"
 							onClick={() => onOpen(index)}
-							aria-label={t("open", { n: index + 1 })}
+							aria-label={`${t("open", { n: index + 1 })}: ${alt}`}
 							className="shrink-0 snap-start rounded-card transition-opacity duration-150 hover:opacity-85"
 						>
 							<SafeImage
 								src={src}
-								alt={t("alt", { n: index + 1 })}
+								alt={alt}
 								width={540}
 								height={1170}
-								loading={index < 3 ? "eager" : "lazy"}
+								loading="lazy"
 								decoding="async"
 								className="aspect-[9/19.5] w-44 rounded-card border border-line object-cover md:w-52 xl:w-60"
 							/>

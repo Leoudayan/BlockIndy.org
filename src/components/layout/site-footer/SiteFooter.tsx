@@ -27,7 +27,7 @@ export async function SiteFooter({
 				<div className="col-span-2 flex flex-col gap-5 md:col-span-1">
 					<Link href={home} className="flex items-center gap-3">
 						<SafeImage
-							src={app.logo}
+							src={SITE.logoSmall}
 							alt={t("footer.logoAlt", { name: app.name })}
 							width={40}
 							height={40}

@@ -2,12 +2,13 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { swapToPlaceholder } from "@/components/ui/safe-image";
+import type { Screenshot } from "./Screenshots";
 
 interface LightboxProps {
-	images: string[];
+	images: Screenshot[];
 	/** Index of the opened image, or null while closed. */
 	openAt: number | null;
 	onClose: () => void;
@@ -55,6 +56,7 @@ function NavButton({
 
 export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 	const t = useTranslations("screenshots");
+	const dialog = useRef<HTMLDialogElement>(null);
 	const [index, setIndex] = useState(0);
 	const [direction, setDirection] = useState(0);
 	const isOpen = openAt !== null;
@@ -62,6 +64,16 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 	useEffect(() => {
 		if (openAt !== null) setIndex(openAt);
 	}, [openAt]);
+
+	// A modal dialog takes the keyboard focus, keeps it, hides the page behind from screen
+	// readers and hands the focus back when it closes. Safari before 15.4 has none and
+	// just shows the picture.
+	useEffect(() => {
+		const el = dialog.current;
+		if (!isOpen || !el) return;
+		el.showModal?.();
+		return () => el.close?.();
+	}, [isOpen]);
 
 	useEffect(() => {
 		document.documentElement.style.overflow = isOpen ? "hidden" : "";
@@ -92,14 +104,28 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 	return (
 		<AnimatePresence>
 			{isOpen && (
-				<motion.div
+				<motion.dialog
+					ref={dialog}
+					aria-modal
+					aria-label={t("title")}
 					initial={{ opacity: 0 }}
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
 					transition={{ duration: 0.2 }}
 					onClick={onClose}
-					className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90"
+					onCancel={(e) => {
+						// Escape, or Back on Android: close through the state, with the fade.
+						e.preventDefault();
+						onClose();
+					}}
+					onClose={(e) => {
+						if (!e.currentTarget.open) onClose();
+					}}
+					className="fixed inset-0 z-50 flex h-full max-h-none w-full max-w-none items-center justify-center overflow-hidden bg-bg/90 backdrop:bg-transparent"
 				>
+					<p className="sr-only" aria-live="polite">
+						{images[index].alt}
+					</p>
 					<NavButton
 						label={t("lightbox.close")}
 						position="right-4 top-4"
@@ -133,8 +159,8 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 							animate="center"
 							exit="exit"
 							transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-							src={images[index]}
-							alt={t("alt", { n: index + 1 })}
+							src={images[index].src}
+							alt={images[index].alt}
 							onClick={(e) => e.stopPropagation()}
 							onError={(e) => swapToPlaceholder(e.currentTarget)}
 							className="max-h-[95vh] max-w-[95vw] rounded-card object-contain md:max-h-[90vh] md:max-w-[85vw]"
@@ -142,11 +168,12 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 					</AnimatePresence>
 
 					<div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
-						{images.map((src, i) => (
+						{images.map(({ src }, i) => (
 							<button
 								key={src}
 								type="button"
 								aria-label={t("lightbox.goTo", { n: i + 1 })}
+								aria-current={i === index || undefined}
 								onClick={(e) => {
 									e.stopPropagation();
 									setDirection(i > index ? 1 : -1);
@@ -158,7 +185,7 @@ export function Lightbox({ images, openAt, onClose }: LightboxProps) {
 							/>
 						))}
 					</div>
-				</motion.div>
+				</motion.dialog>
 			)}
 		</AnimatePresence>
 	);

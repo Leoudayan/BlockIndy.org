@@ -25,7 +25,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
 					className="flex shrink-0 items-center gap-2.5"
 				>
 					<SafeImage
-						src={SITE.logo}
+						src={SITE.logoSmall}
 						alt=""
 						width={36}
 						height={36}

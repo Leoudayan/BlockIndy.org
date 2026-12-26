@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { Faq } from "@/components/landing/faq";
 import { Features } from "@/components/landing/features";
 import { Hero } from "@/components/landing/hero";
@@ -7,6 +8,7 @@ import { Reviews } from "@/components/landing/reviews";
 import { Screenshots } from "@/components/landing/screenshots";
 import { JsonLd } from "@/components/seo/json-ld";
 import type { Locale } from "@/i18n/config";
+import type { Messages } from "@/i18n/messages";
 import { getAppInfo } from "@/lib/app";
 import { getFaqEntries } from "@/lib/content";
 import {
@@ -16,11 +18,22 @@ import {
 } from "@/lib/seo";
 
 export async function HomeContent({ locale }: { locale: Locale }) {
-	const [app, faq] = await Promise.all([
+	const [app, faq, screens] = await Promise.all([
 		getAppInfo(locale),
 		getFaqEntries(locale),
+		getTranslations({ locale, namespace: "screenshots.screens" }),
 	]);
 	const [heroScreenshot, ...gallery] = app.screenshots;
+	// Each picture is described under its file name in messages/<locale>/screenshots.json.
+	const images = gallery.map((src) => ({
+		src,
+		alt: screens(
+			src.replace(
+				/^.*\/|\.\w+$/g,
+				"",
+			) as keyof Messages["screenshots"]["screens"],
+		),
+	}));
 
 	return (
 		<main id="main" className="px-5 md:px-8">
@@ -33,7 +46,7 @@ export async function HomeContent({ locale }: { locale: Locale }) {
 				backScreenshot={gallery.find((s) => s.endsWith("/portfolio.webp"))}
 				locale={locale}
 			/>
-			{gallery.length > 0 && <Screenshots images={gallery} />}
+			{images.length > 0 && <Screenshots images={images} />}
 			<Features locale={locale} />
 			<Learn
 				locale={locale}

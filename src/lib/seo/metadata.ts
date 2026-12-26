@@ -77,7 +77,7 @@ export async function rootMetadata(locale: Locale): Promise<Metadata> {
 	return {
 		metadataBase: new URL(SITE.url),
 		title: {
-			default: seo("title", { site: app.name, tagline: app.tagline }),
+			default: seo("title", { site: app.name }),
 			template: seo("titleTemplate", { site: app.name }),
 		},
 		description: app.description,
@@ -105,7 +105,7 @@ async function homeMetadata(locale: Locale): Promise<Metadata> {
 		getAppInfo(locale),
 		getTranslations({ locale, namespace: "seo" }),
 	]);
-	const title = seo("title", { site: app.name, tagline: app.tagline });
+	const title = seo("title", { site: app.name });
 	const path = LOCALE_HOME[locale];
 	return {
 		title: { absolute: title },

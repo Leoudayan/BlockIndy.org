@@ -3,7 +3,15 @@
 	"previous": "Previous screenshots",
 	"next": "Next screenshots",
 	"open": "Open screenshot {n}",
-	"alt": "Screenshot {n}",
+	"screens": {
+		"compare": "Bitcoin's price on WazirX, CoinDCX and ZebPay, with the best to buy and to sell",
+		"prices": "Every coin with its best buying price in rupees",
+		"portfolio": "The portfolio tracker: total value, gain or loss, and the share of each coin",
+		"guide": "Six lessons and the latest CryptoTamil videos",
+		"exchanges": "Indian and international exchanges with their FIU-IND registration",
+		"wallets": "Hardware and software wallets",
+		"taxreport": "The yearly tax report: 30% tax, 4% cess and the TDS already deducted"
+	},
 	"lightbox": {
 		"close": "Close",
 		"previous": "Previous image",

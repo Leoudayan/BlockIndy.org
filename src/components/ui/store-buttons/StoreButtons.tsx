@@ -43,7 +43,7 @@ export async function StoreButtons({
 						/>
 						<span className="text-left">
 							<span
-								className={`block text-[11px] leading-tight ${primary ? "opacity-70" : "text-ink-3"}`}
+								className={`block text-[11px] leading-tight ${primary ? "" : "text-ink-3"}`}
 							>
 								{t(`${key}.eyebrow`)}
 							</span>

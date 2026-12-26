@@ -4,7 +4,13 @@ import { useCallback, useState } from "react";
 import { Gallery } from "./Gallery";
 import { Lightbox } from "./Lightbox";
 
-export function Screenshots({ images }: { images: string[] }) {
+export interface Screenshot {
+	src: string;
+	/** What the picture shows, for screen readers. */
+	alt: string;
+}
+
+export function Screenshots({ images }: { images: Screenshot[] }) {
 	const [openAt, setOpenAt] = useState<number | null>(null);
 	const close = useCallback(() => setOpenAt(null), []);
 
