@@ -40,10 +40,10 @@ export const SITE = {
 	// A count of 0 hides the rating everywhere, structured data included.
 	rating: { score: 0, count: 0 },
 	ageRating: "18+",
-	version: "2.0.0",
+	version: "2.1.0",
 	minimumOS: "15.0",
 	minimumAndroid: "7.0",
-	releaseDate: "2026-12-19",
+	releaseDate: "2026-12-24",
 	// An empty list hides the "Follow us" column.
 	social: [
 		{
